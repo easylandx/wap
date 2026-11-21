@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aquí estoy · Apoyo y ánimo</title>
+<style>
+:root{color-scheme:light;--bg:#fff8ec;--card:#fffdf7;--ink:#4a3b2a;--soft:#8a7660;--gold:#c8962e;--gold2:#f3d98b;--rose:#f0a99a;--sage:#a9cfa8;--sky:#a8d2dc;--line:#efe0bf;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#fff3d6 0%,var(--bg) 320px);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px 60px}
+h1,h2,h3{font-weight:600;line-height:1.25;margin:0 0 .5em}
+h2{font-size:1.45rem;color:#6b4e16}
+p{margin:.4em 0 1em}
+.hero{text-align:center;padding:44px 0 24px}
+.sun{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;background:radial-gradient(circle,#ffe9a6,var(--gold2) 60%,#f6c968);box-shadow:0 0 50px 14px rgba(243,217,139,.7);animation:glow 5s ease-in-out infinite}
+@keyframes glow{50%{transform:scale(1.07);box-shadow:0 0 70px 20px rgba(243,217,139,.85)}}
+.hero h1{font-size:2.1rem;color:#6b4e16}
+.hero p{color:var(--soft);font-size:1.1rem}
+.btn{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:13px 24px;background:var(--gold);color:#fff;font-weight:600;box-shadow:0 4px 14px rgba(200,150,46,.35);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.alt{background:#fff;color:#8a5f10;border:2px solid var(--gold2);box-shadow:none}
+.btn.rose{background:#e0806c;box-shadow:0 4px 14px rgba(224,128,108,.35)}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin:18px 0;box-shadow:0 6px 24px rgba(200,150,46,.1)}
+.moods{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.mood{font:inherit;cursor:pointer;background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 6px;font-size:.95rem;color:var(--ink)}
+.mood span{display:block;font-size:2rem}
+.mood.on{border-color:var(--gold);background:#fff4d2}
+#moodMsg{margin-top:16px;padding:16px;border-radius:16px;background:#fff4d2;display:none}
+.breath{display:flex;flex-direction:column;align-items:center;gap:16px}
+.orb{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#fff,var(--sky));display:grid;place-items:center;font-size:1.05rem;color:#35606b;transition:transform 4s ease-in-out;box-shadow:0 0 30px rgba(168,210,220,.8)}
+.orb.in{transform:scale(1.5)}
+.orb.out{transform:scale(1);transition-duration:6s}
+.phrase{font-size:1.3rem;font-style:italic;text-align:center;min-height:5.2em;display:grid;place-items:center;color:#6b4e16}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;padding:10px 0 10px 46px;position:relative;border-bottom:1px dashed var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:32px;height:32px;border-radius:50%;background:var(--gold2);color:#6b4e16;display:grid;place-items:center;font-weight:700}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.tab{font:inherit;cursor:pointer;white-space:nowrap;border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;color:var(--ink)}
+.tab.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.res{display:none}.res.on{display:block}
+.res li{margin:.5em 0}
+select,textarea{font:inherit;width:100%;border:2px solid var(--line);border-radius:14px;padding:12px;background:#fff;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+.tel{display:flex;overflow-wrap:anywhere;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:10px 0}
+.tel a{background:#e0806c;color:#fff;text-decoration:none;border-radius:999px;padding:8px 18px;font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(74,59,42,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.modal.on{display:flex}
+.modal>div{background:var(--bg);border-radius:24px;padding:24px;max-width:520px;width:100%;max-height:88vh;overflow:auto}
+.small{font-size:.88rem;color:var(--soft)}
+footer{text-align:center;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="sun"></div>
+  <h1>Aquí estoy contigo</h1>
+  <p>No tienes que poder con todo hoy. Respira, mira alrededor y da un pequeño paso.</p>
+  <div class="row">
+    <button class="btn rose" onclick="openHelp()">Necesito ayuda ahora</button>
+    <a href="#sentir"><button class="btn alt">Empezar suave</button></a>
+  </div>
+</header>
+
+<section class="card" id="contactos-card">
+  <h2>Contactos de ayuda</h2>
+  <p class="small">Teléfonos y correos a un toque.</p>
+  <div id="contactos"></div>
+</section>
+
+<section class="card" id="sentir">
+  <h2>¿Cómo te sientes hoy?</h2>
+  <div class="moods" id="moods"></div>
+  <div id="moodMsg"></div>
+</section>
+
+<section class="card">
+  <h2>Un respiro juntos</h2>
+  <p class="small">Inhala 4 segundos, exhala 6. Repite unas cinco veces.</p>
+  <div class="breath">
+    <div class="orb" id="orb">Listo/a</div>
+    <button class="btn" id="bBtn" onclick="toggleBreath()">Empezar a respirar</button>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Un mensaje para ti</h2>
+  <div class="phrase" id="phrase">Pulsa el botón cuando necesites una palabra amable.</div>
+  <div class="row"><button class="btn" onclick="newPhrase()">Dame ánimo</button></div>
+</section>
+
+<section class="card">
+  <h2>Si todo se siente demasiado: 5-4-3-2-1</h2>
+  <p class="small">Una forma sencilla de volver al presente cuando la mente va a mil.</p>
+  <ol class="steps">
+    <li>Mira y nombra <b>5 cosas</b> que puedes ver.</li>
+    <li>Toca <b>4 cosas</b> y fíjate en cómo se sienten.</li>
+    <li>Escucha <b>3 sonidos</b> a tu alrededor.</li>
+    <li>Busca <b>2 olores</b> (o recuerda dos que te gusten).</li>
+    <li>Nota <b>1 sabor</b>, o toma un sorbo de agua despacio.</li>
+  </ol>
+</section>
+
+<section class="card">
+  <h2>Cuidar el cuerpo, poquito a poco</h2>
+  <ul>
+    <li>Bebe un vaso de agua ahora mismo.</li>
+    <li>Come algo, aunque sea pequeño.</li>
+    <li>Sal a la ventana o al exterior unos minutos: la luz ayuda.</li>
+    <li>Estira cuello y hombros despacio, 30 segundos.</li>
+    <li>Descansa: acostarte un rato también es cuidarte.</li>
+  </ul>
+  <p class="small">Si tienes dolor fuerte, fiebre alta, dificultad para respirar u otro síntoma que te preocupa, busca atención médica o llama a emergencias.</p>
+</section>
+
+<section class="card">
+  <h2>Una cosa buena de hoy</h2>
+  <p class="small">Aunque sea mínima: un café caliente, un mensaje, un rayo de sol. Se guarda solo en este dispositivo.</p>
+  <textarea id="good" placeholder="Hoy me ayudó…"></textarea>
+  <div class="row" style="margin-top:10px"><button class="btn alt" onclick="saveGood()">Guardar</button></div>
+  <p class="small" id="goodMsg" style="text-align:center"></p>
+</section>
+
+<section class="card">
+  <h2>Dónde pedir apoyo</h2>
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-t="emo">Emocional</button>
+    <button class="tab" data-t="psi">Psicológico</button>
+    <button class="tab" data-t="fis">Salud física</button>
+    <button class="tab" data-t="rec">Más recursos gratuitos</button>
+  </div>
+  <div class="res on" id="emo"><ul>
+    <li>Habla hoy con alguien de confianza: un familiar, amistad, vecino/a. Puedes decir solo: “Hoy no estoy bien, ¿puedes acompañarme un rato?”.</li>
+    <li>Las líneas de escucha atienden a cualquier hora (mira “Necesito ayuda ahora”).</li>
+    <li>Comunidades de fe, grupos de apoyo y asociaciones de tu barrio también acompañan.</li>
+  </ul></div>
+  <div class="res" id="psi"><ul>
+    <li>Pide cita con tu médico/a de cabecera o centro de salud: pueden derivarte a salud mental.</li>
+    <li>Si tienes ideas de hacerte daño, no esperes a una cita: llama ahora a una línea de crisis o a emergencias.</li>
+  </ul></div>
+  <div class="res" id="fis"><ul>
+    <li>Centro de salud o consultorio de tu zona: atención primaria pública.</li>
+    <li>Para urgencias, llama al número de emergencias de tu país.</li>
+    <li>Si no puedes pagar medicamentos, consulta en servicios sociales o en tu farmacia por opciones de ayuda.</li>
+    <li>Si no puedes salir de casa, pide a alguien que te acompañe o que te traiga lo necesario.</li>
+  </ul></div>
+  <div class="res" id="rec"><ul>
+    <li>Universidades, colegios de psicólogos y ONG ofrecen terapia gratuita o a bajo coste.</li>
+    <li>Asociaciones y grupos de apoyo: espacios para compartir con personas que viven algo parecido y sentirte acompañado/a.</li>
+    <li>Centros comunitarios, bibliotecas y centros culturales de tu barrio: talleres gratuitos de arte, movimiento o meditación.</li>
+    <li>Fundaciones y ONG: charlas, talleres y acompañamiento sin coste.</li>
+    <li>Meditaciones guiadas y ejercicios de respiración gratuitos en vídeo o audio.</li>
+  </ul></div>
+</section>
+
+<footer>
+  <p class="small">Esta app ofrece acompañamiento y orientación. No sustituye la atención de un profesional de la salud.</p>
+  <button class="btn rose" onclick="openHelp()">Necesito ayuda ahora</button>
+</footer>
+</div>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeHelp()">
+  <div>
+    <h2>No estás solo/a. Hay personas esperando para escucharte.</h2>
+    <p>Para ayudas y gestiones:</p>
+    <div class="tel"><span><b>Concejalía de Bienestar Social de Vera</b><br>Pide una cita directa (audiencia): suele destrabar ayudas que por ventanilla se quedan en espera.<br><b>Concejala:</b> María Manuela Caparrós Flores<br><b>Correo:</b> <a href="mailto:manuela@vera.gob.es" style="background:none;color:#8a5f10;padding:0;font-weight:400;text-decoration:underline">manuela@vera.gob.es</a></span><a href="mailto:manuela@vera.gob.es?subject=Solicitud%20de%20audiencia">Escribir</a></div>
+    <div class="tel"><span><b>Asamblea Local de Cruz Roja en Vera</b><br>Asistencia alimentaria, teleasistencia, acompañamiento a citas, orientación en trámites y apoyo a residentes extranjeros.<br><b>Dirección:</b> Ctra. Nacional 340, km 206<br><b>Teléfono:</b> 950 39 37 57<br><b>Correo:</b> <a href="mailto:vera@cruzroja.es" style="background:none;color:#8a5f10;padding:0;font-weight:400;text-decoration:underline">vera@cruzroja.es</a></span><span style="display:flex;gap:8px"><a href="tel:950393757">Llamar</a><a href="mailto:vera@cruzroja.es">Escribir</a></span></div>
+    <div class="tel"><span><b>Defensor del Pueblo Andaluz</b><br>Desde cualquier punto de Andalucía: quejas y entrevistas por videoconferencia.<br><b>Teléfono:</b> 954 21 21 21<br><b>Correo:</b> <a href="mailto:defensor@defensordelpuebloandaluz.es" style="background:none;color:#8a5f10;padding:0;font-weight:400;text-decoration:underline">defensor@defensordelpuebloandaluz.es</a></span><span style="display:flex;gap:8px"><a href="tel:954212121">Llamar</a><a href="https://www.defensordelpuebloandaluz.es/" target="_blank" rel="noopener">Abrir</a></span></div>
+    <div class="tel"><span><b>Emergencias</b><br>Si estás en peligro, llama al 112.</span><a href="tel:112">Llamar al 112</a></div>
+    <div class="row"><button class="btn alt" onclick="closeHelp()">Cerrar</button></div>
+  </div>
+</div>
+
+<script>
+var moods=[
+["😔","Triste","Gracias por decirlo. La tristeza pesa, pero no dura para siempre. Prueba respirar un minuto y habla hoy con alguien que te quiera bien."],
+["😰","Ansioso/a","Tu cuerpo está en alerta, pero estás a salvo en este momento. Haz el ejercicio 5-4-3-2-1 y respira despacio."],
+["😞","Sin esperanza","Es muy duro sentirse así, y mereces apoyo. Por favor, no lo cargues solo/a: pulsa “Necesito ayuda ahora” o habla con alguien hoy."],
+["🤒","Enfermo/a","Tu cuerpo necesita cuidado. Descansa, hidrátate y pide ayuda médica si algo te preocupa. Pedir ayuda es sensato."],
+["😣","Agobiado/a","Todo junto es demasiado. Elige solo una cosa pequeña para hoy y deja el resto para después."],
+["🙂","Estoy bien","¡Me alegra! Aprovecha para guardar una cosa buena de hoy o para escribir a alguien que lo esté pasando mal."]
+];
+var phrases=["Hoy solo necesitas dar el siguiente paso, no todos.","Pedir ayuda no es debilidad: es valentía.","Lo que sientes es real, y también puede cambiar.","Has superado el cien por cien de tus días difíciles hasta ahora.","Mereces cuidado, descanso y cariño, tal como eres.","Después de la noche más larga siempre sale el sol.","No tienes que ser fuerte todo el tiempo.","Una respiración, un vaso de agua, una palabra amable. Eso ya es mucho.","No estás solo/a, aunque ahora no lo parezca.","Ir despacio también es avanzar."];
+var tels={
+ar:[["Centro de Asistencia al Suicida","135"],["Emergencias","911"]],
+mx:[["Línea de la Vida","8009112000"],["Emergencias","911"]],
+cl:[["Salud Responde","6003607777"],["Prevención del suicidio","*4141"],["Emergencias","131"]],
+otro:[["Emergencias (UE y muchos países)","112"]]
+};
+var mEl=document.getElementById("moods");
+moods.forEach(function(m,i){var b=document.createElement("button");b.className="mood";b.innerHTML="<span>"+m[0]+"</span>"+m[1];b.onclick=function(){
+document.querySelectorAll(".mood").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+var o=document.getElementById("moodMsg");o.style.display="block";o.textContent=m[2];if(i==2){o.innerHTML+="<br><br>";var h=document.createElement("button");h.className="btn rose";h.textContent="Ver líneas de ayuda";h.onclick=openHelp;o.appendChild(h)}};mEl.appendChild(b)});
+var last=-1;
+function newPhrase(){var i;do{i=Math.floor(Math.random()*phrases.length)}while(i==last);last=i;document.getElementById("phrase").textContent="“"+phrases[i]+"”"}
+var br=null,orb=document.getElementById("orb"),bb=document.getElementById("bBtn");
+function cycle(){orb.className="orb in";orb.textContent="Inhala…";setTimeout(function(){if(!br)return;orb.className="orb out";orb.textContent="Exhala…"},4000)}
+function toggleBreath(){if(br){clearInterval(br);br=null;orb.className="orb";orb.textContent="Listo/a";bb.textContent="Empezar a respirar";return}
+bb.textContent="Parar";cycle();br=setInterval(cycle,10000)}
+document.querySelectorAll(".tab").forEach(function(t){t.onclick=function(){document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});document.querySelectorAll(".res").forEach(function(x){x.classList.remove("on")});t.classList.add("on");document.getElementById(t.dataset.t).classList.add("on")}});
+function renderTel(){var c=document.getElementById("country").value,h="";tels[c].forEach(function(t){h+='<div class="tel"><span>'+t[0]+'<br><b>'+t[1]+'</b></span><a href="tel:'+t[1].replace("*","%2A")+'">Llamar</a></div>'});
+if(c=="otro")h+='<p>Busca líneas de ayuda de tu país en <b>findahelpline.com</b>.</p>';document.getElementById("tels").innerHTML=h}
+function openHelp(){document.getElementById("modal").classList.add("on")}
+function closeHelp(){document.getElementById("modal").classList.remove("on")}
+function saveGood(){var v=document.getElementById("good").value;try{localStorage.setItem("aqui_bueno",v);document.getElementById("goodMsg").textContent="Guardado. Qué bueno que lo notaste."}catch(e){document.getElementById("goodMsg").textContent="No se pudo guardar en este dispositivo."}}
+try{var s=localStorage.getItem("aqui_bueno");if(s)document.getElementById("good").value=s}catch(e){}
+(function(){var c=document.getElementById("contactos");document.querySelectorAll("#modal .tel, #modal p.small").forEach(function(n){c.appendChild(n.cloneNode(true))})})();
+</script>
+</body>
+</html>
