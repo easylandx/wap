@@ -30,7 +30,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;background:#241d33}
 </style></head><body>
 <div id="app">
 <canvas id="cv"></canvas>
-<div class="top"><div class="pill" id="q">⏱ Your turn in 07:00</div><div><button class="btn" id="dice" title="Randomize">🎲</button> <button class="btn" id="clr" title="Clear">✕</button></div></div>
+<div class="top"><div class="pill" id="q">⏱ Your turn in 07:00</div><div><button class="btn" id="dice" title="Randomize">🎲</button> <button class="btn" id="bw" title="Black &amp; white" aria-pressed="false">◐</button> <button class="btn" id="clr" title="Clear">✕</button></div></div>
 <div id="msg"></div><div id="flash"></div>
 <div class="bottom">
 <div class="rowwrap"><button class="arr" id="aL" aria-label="Scroll left">‹</button><div class="row" id="items"></div><button class="arr" id="aR" aria-label="Scroll right">›</button></div>
@@ -151,8 +151,12 @@ function frame(now){const dt=Math.min((now-t0)/1000,.05);t0=now;
  step(dt);drawBase(ctx);drawLook(ctx);requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 
+/* ---------- black & white mode ---------- */
+let bwOn=false;
+$('bw').onclick=()=>{bwOn=!bwOn;cv.style.filter=bwOn?'grayscale(1)':'';$('bw').setAttribute('aria-pressed',bwOn);$('bw').style.background=bwOn?'#fff':'';$('bw').style.color=bwOn?'#111':''};
 /* ---------- selfie ---------- */
 $('shot').onclick=()=>{const o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d');drawBase(c);drawLook(c);
+ if(bwOn){const im=c.getImageData(0,0,W,H),d=im.data;for(let i=0;i<d.length;i+=4){const g=d[i]*.299+d[i+1]*.587+d[i+2]*.114;d[i]=d[i+1]=d[i+2]=g}c.putImageData(im,0,0)}
  c.fillStyle='rgba(0,0,0,.35)';c.fillRect(0,H-W*.09,W,W*.09);c.fillStyle='#fff';c.font='600 '+W*.04+'px system-ui';c.textAlign='center';c.fillText('Face-Filter Studio',W/2,H-W*.03);
  const f=$('flash');f.style.opacity=.9;setTimeout(()=>f.style.opacity=0,120);
  o.toBlob(b=>saveToPhotos(b),'image/png')};
