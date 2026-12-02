@@ -155,6 +155,22 @@ requestAnimationFrame(frame);
 $('shot').onclick=()=>{const o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d');drawBase(c);drawLook(c);
  c.fillStyle='rgba(0,0,0,.35)';c.fillRect(0,H-W*.09,W,W*.09);c.fillStyle='#fff';c.font='600 '+W*.04+'px system-ui';c.textAlign='center';c.fillText('Face-Filter Studio',W/2,H-W*.03);
  const f=$('flash');f.style.opacity=.9;setTimeout(()=>f.style.opacity=0,120);
- o.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='face-filter-selfie.png';a.click()},'image/png')};
+ o.toBlob(b=>saveToPhotos(b),'image/png')};
+/* Save to camera roll: iOS only allows this through the share sheet ("Save Image") */
+function dlFile(b){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='face-filter-selfie.png';document.body.appendChild(a);a.click();a.remove()}
+async function saveToPhotos(b){
+ const file=new File([b],'face-filter-selfie.png',{type:'image/png'});
+ const canShare=navigator.canShare&&navigator.canShare({files:[file]});
+ if(!canShare){dlFile(b);return}
+ try{await navigator.share({files:[file]})}
+ catch(e){if(e&&e.name==='AbortError')return;showSaveCard(b,file)}}
+function showSaveCard(b,file){
+ const url=URL.createObjectURL(b);
+ const d=document.createElement('div');
+ d.style.cssText='position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px';
+ d.innerHTML='<img src="'+url+'" style="max-width:90%;max-height:68%;border-radius:14px"><button id="svb" style="font:600 17px system-ui;padding:14px 28px;border:0;border-radius:14px;background:#fff;color:#111">Save to Photos</button><button id="svc" style="font:500 15px system-ui;background:none;border:0;color:#bbb">Close</button>';
+ document.body.appendChild(d);
+ d.querySelector('#svb').onclick=async()=>{try{await navigator.share({files:[file]});d.remove()}catch(e){if(!e||e.name!=='AbortError')dlFile(b)}};
+ d.querySelector('#svc').onclick=()=>d.remove()}
 startCam();
 </script></body></html>
