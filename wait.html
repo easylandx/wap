@@ -102,8 +102,9 @@ setInterval(()=>{wait=Math.max(0,wait-1);const m=String(Math.floor(wait/60)).pad
 let hasCam=false,detector=null,auto=false;
 const face={x:.5,y:.45,s:.5,r:0};
 async function startCam(){
- try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:960},height:{ideal:1280}},audio:false});
+ try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1920},height:{ideal:1440},aspectRatio:{ideal:0.75}},audio:false});
   vid.srcObject=st;await vid.play();hasCam=true;
+  try{const tr=st.getVideoTracks()[0],cp=tr.getCapabilities?tr.getCapabilities():{};if(cp.zoom)await tr.applyConstraints({advanced:[{zoom:cp.zoom.min}]})}catch(e){}
   if('FaceDetector' in window){try{detector=new FaceDetector({fastMode:true,maxDetectedFaces:1});auto=true}catch(e){}}
   say(auto?'':'Auto face tracking isn\u2019t supported in this browser. Drag to place the look, use the sliders to fit it.');
  }catch(e){say('Camera unavailable \u2014 showing a demo face. Allow camera access and reload.')}
@@ -120,7 +121,7 @@ let busy=false;
 async function track(){
  if(!auto||busy||!vid.videoWidth)return;busy=true;
  try{const f=await detector.detect(vid);if(f[0]){const b=f[0].boundingBox,vw=vid.videoWidth,vh=vid.videoHeight;
-  const k=Math.max(W/vw,H/vh)/dpr*0+1;const sc=Math.max(cv.width/vw,cv.height/vh);
+  const k=Math.max(W/vw,H/vh)/dpr*0+1;const sc=cv.width/vw;
   const ox=(vw*sc-cv.width)/2,oy=(vh*sc-cv.height)/2;
   let cx=(b.x+b.width/2)*sc-ox,cy=(b.y+b.height/2)*sc-oy;cx=cv.width-cx;
   let rot=0;const le=f[0].landmarks&&f[0].landmarks.find(l=>l.type==='eye');
@@ -138,7 +139,7 @@ function step(dt){const ax=(face.x-last.x)/Math.max(dt,.001);last.x=face.x;last.
 /* ---------- render ---------- */
 let t0=performance.now();
 function drawBase(c){
- if(hasCam&&vid.videoWidth){const vw=vid.videoWidth,vh=vid.videoHeight,sc=Math.max(W/vw,H/vh);c.save();c.translate(W,0);c.scale(-1,1);c.drawImage(vid,(W-vw*sc)/2,(H-vh*sc)/2,vw*sc,vh*sc);c.restore()}
+ if(hasCam&&vid.videoWidth){const vw=vid.videoWidth,vh=vid.videoHeight,sc=W/vw;c.fillStyle='#14111c';c.fillRect(0,0,W,H);c.save();c.translate(W,0);c.scale(-1,1);c.drawImage(vid,(W-vw*sc)/2,(H-vh*sc)/2,vw*sc,vh*sc);c.restore()}
  else{c.fillStyle='#2b2340';c.fillRect(0,0,W,H);const fx=face.x*W,fy=face.y*H,s=face.s*W;ell(c,fx,fy,s*.5,s*.66,'#f1c9a5');ell(c,fx-s*.2,fy-s*.07,s*.05,s*.03,'#222');ell(c,fx+s*.2,fy-s*.07,s*.05,s*.03,'#222');c.strokeStyle='#a55';c.lineWidth=s*.02;c.beginPath();c.arc(fx,fy+s*.15,s*.14,.2,2.9);c.stroke()}
 }
 function drawLook(c){
