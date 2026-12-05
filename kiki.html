@@ -19,6 +19,15 @@ header{display:flex;justify-content:space-between;align-items:center;padding:0 6
 .head-right{display:flex;align-items:center;gap:10px;min-width:0}
 .logo{font-weight:800;font-size:24px;letter-spacing:-.04em}.logo span{color:var(--coral)}
 header small{color:var(--dim);white-space:nowrap}
+.help-btn{padding:4px 8px;font-size:11px;border-radius:999px;white-space:nowrap;background:#fffdf9}
+.help-overlay{position:fixed;inset:0;z-index:20;background:#28162299;display:grid;place-items:center;padding:16px}
+.help-dialog{position:relative;width:min(560px,100%);max-height:min(82dvh,720px);overflow:auto;background:var(--card);border-radius:20px;padding:22px 22px 18px;box-shadow:0 18px 60px #32132644}
+.help-dialog h2{font-size:19px;letter-spacing:0;text-transform:none;color:var(--ink);margin:0 36px 12px 0}
+.help-dialog ol{padding-left:22px;display:grid;gap:8px;font-size:13px;line-height:1.45}
+.help-dialog li::marker{color:var(--vio);font-weight:800}
+.help-note{font-size:12px;color:var(--dim);margin-top:14px;line-height:1.45}
+.help-close{position:absolute;right:12px;top:12px;padding:5px 9px;border-radius:50%}
+
 .weatherbar{display:flex;align-items:center;gap:4px;background:#fff9f5;border:1px solid var(--line);border-radius:999px;padding:2px 5px 2px 9px;font-size:12px;white-space:nowrap}
 .weatherbar #weatherNow{font-weight:600}
 .weatherbar input{width:105px;min-width:0;border:0;background:transparent;padding:3px 4px;font-size:12px;outline:none}
@@ -93,11 +102,13 @@ footer a{color:var(--vio)}
 @media(max-width:900px){
  body{height:100dvh;min-height:0;padding:6px;gap:6px;overflow:hidden}
  header{padding:0 3px;min-height:34px}
- .logo{font-size:20px}
- .head-right{gap:5px}
+ .logo{font-size:19px}
+ .head-right{gap:3px;flex:1;justify-content:flex-end}
+ .help-btn{font-size:10px;padding:3px 6px}
+ header small{max-width:76px}
  header small{font-size:10px;max-width:118px;overflow:hidden;text-overflow:ellipsis}
  .weatherbar{gap:2px;padding:1px 4px 1px 7px;font-size:11px}
- .weatherbar input{width:76px;font-size:11px}
+ .weatherbar input{width:58px;font-size:11px}
  .weatherbar button{font-size:13px;padding:2px}
  main{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;overflow:hidden}
  #host{display:grid}
@@ -132,8 +143,8 @@ footer a{color:var(--vio)}
  footer{display:none}
 }
 @media(max-width:430px){
- header small{max-width:84px}
- .weatherbar input{width:62px}
+ header small{max-width:62px}
+ .weatherbar input{width:48px}
  aside{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  aside>div:nth-child(2){grid-column:1}
  aside>div:nth-child(3){grid-column:2}
@@ -147,14 +158,32 @@ footer a{color:var(--vio)}
   <div class="logo">🐾 Kiki<span>.</span></div>
   <div class="head-right">
     <small id="clock"></small>
+    <button type="button" id="helpBtn" class="help-btn" title="Abrir la ayuda: cómo usar Kiki" aria-label="Ayuda">❔ Ayuda</button>
     <div class="weatherbar" aria-label="Tiempo actual">
       <span id="weatherNow" title="Tiempo actual">🌤️ --°</span>
-      <input id="city" list="cityList" aria-label="Lugar para el tiempo" value="Madrid" placeholder="Localidad">
+      <input id="city" title="Escribe una localidad para consultar el tiempo" list="cityList" aria-label="Lugar para el tiempo" value="Madrid" placeholder="Localidad">
       <datalist id="cityList"><option value="Madrid"><option value="Tres Cantos"><option value="Barcelona"><option value="Valencia"><option value="Sevilla"><option value="Málaga"><option value="Vera"><option value="London"><option value="New York"></datalist>
-      <button type="button" id="locate" title="Usar mi ubicación" aria-label="Usar mi ubicación">📍</button>
+      <button type="button" id="locate" title="Usar mi ubicación para consultar el tiempo cercano" aria-label="Usar mi ubicación">📍</button>
     </div>
   </div>
 </header>
+<div id="helpPanel" class="help-overlay" hidden>
+  <section class="help-dialog" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <button type="button" id="helpClose" class="help-close" title="Cerrar la ayuda" aria-label="Cerrar">✕</button>
+    <h2 id="helpTitle">🐾 Cómo funciona Kiki</h2>
+    <ol>
+      <li><strong>Elige un tema</strong> para ver noticias de Mundo, Tecnología, Economía, Ciencia, Cultura o Deportes.</li>
+      <li><strong>Selecciona país e idioma</strong> para ajustar el origen y el idioma de las noticias.</li>
+      <li><strong>Elige el periodo</strong>: 1 hora, 24 horas o 7 días. Kiki buscará noticias de ese intervalo.</li>
+      <li><strong>Escucha a Kiki</strong>: activa la voz, repite lo último o pausa la lectura cuando quieras.</li>
+      <li><strong>Abre cada noticia</strong> con su titular o «Leer noticia original». Verás el medio, la fecha, su antigüedad y un breve extracto cuando esté disponible.</li>
+      <li><strong>Pregunta a Kiki</strong> escribiendo en el cuadro inferior. También puedes usar el micrófono para dictar.</li>
+      <li><strong>Mi resumen del día</strong> reúne los titulares principales y el tiempo de tu localidad.</li>
+      <li><strong>Tiempo</strong>: escribe una ciudad o pulsa 📍 para compartir tu ubicación. Solo se usa para consultar el tiempo.</li>
+    </ol>
+    <p class="help-note">Consejo: pulsa o mantén el cursor sobre los botones para ver una pequeña explicación. Contrasta siempre la información en el medio original.</p>
+  </section>
+</div>
 <main>
   <section class="box" id="host" aria-label="Gata presentadora">
     <div class="stage">
@@ -184,9 +213,9 @@ footer a{color:var(--vio)}
     <div id="state">Lista para contarte la actualidad</div>
     <div class="bars" id="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="voice">
-      <button type="button" id="vbtn" aria-pressed="true">🔊 Voz activada</button>
-      <button type="button" id="replay">↻ Repetir</button>
-      <button type="button" id="hush">⏸ Pausa</button>
+      <button type="button" id="vbtn" title="Activar o desactivar la lectura en voz alta" aria-pressed="true">🔊 Voz activada</button>
+      <button type="button" id="replay" title="Volver a escuchar la última lectura">↻ Repetir</button>
+      <button type="button" id="hush" title="Pausar la voz o continuar la lectura">⏸ Pausa</button>
     </div>
     <div id="caption">¡Miau! Elige un tema y te lo leo en voz alta.</div>
   </section>
@@ -194,20 +223,20 @@ footer a{color:var(--vio)}
   <section class="box" id="chat">
     <div id="log" aria-live="polite"></div>
     <form id="f">
-      <input id="q" placeholder="Pregúntale a Kiki…" aria-label="Tu pregunta" maxlength="200" autocomplete="off">
-      <button type="button" id="mic" aria-label="Dictar por voz">🎙</button>
-      <button class="go" id="send">Enviar</button>
+      <input id="q" title="Escribe una pregunta sobre la actualidad" placeholder="Pregúntale a Kiki…" aria-label="Tu pregunta" maxlength="200" autocomplete="off">
+      <button type="button" id="mic" title="Dictar tu pregunta con el micrófono" aria-label="Dictar por voz">🎙</button>
+      <button class="go" id="send" title="Enviar tu pregunta a Kiki">Enviar</button>
     </form>
   </section>
 
   <aside class="box">
     <div><h2>Tema</h2><div class="grid" id="topics"></div></div>
     <div><h2>País</h2>
-      <select id="country" aria-label="País"><option value="ES">España</option><option value="">Todo el mundo</option><option value="US">Estados Unidos</option><option value="GB">Reino Unido</option><option value="FR">Francia</option><option value="DE">Alemania</option><option value="IT">Italia</option><option value="MX">México</option><option value="AR">Argentina</option><option value="CO">Colombia</option><option value="CL">Chile</option></select>
-      <select id="nlang" aria-label="Idioma de las noticias"><option value="es">Noticias en español</option><option value="en">Noticias en inglés</option></select>
+      <select id="country" title="Filtrar las noticias por país" aria-label="País"><option value="ES">España</option><option value="">Todo el mundo</option><option value="US">Estados Unidos</option><option value="GB">Reino Unido</option><option value="FR">Francia</option><option value="DE">Alemania</option><option value="IT">Italia</option><option value="MX">México</option><option value="AR">Argentina</option><option value="CO">Colombia</option><option value="CL">Chile</option></select>
+      <select id="nlang" title="Elegir el idioma de las noticias" aria-label="Idioma de las noticias"><option value="es">Noticias en español</option><option value="en">Noticias en inglés</option></select>
     </div>
     <div><h2>Periodo</h2><div class="row" id="times"></div></div>
-    <button type="button" class="go" id="brief">▶ Mi resumen del día</button>
+    <button type="button" class="go" id="brief" title="Escuchar un resumen de las noticias y el tiempo">▶ Mi resumen del día</button>
   </aside>
 </main>
 <footer>
@@ -388,7 +417,7 @@ function add(cls,html){const d=document.createElement("div");d.className=cls;d.i
 function cards(items,lang="es"){
   const readLabel=lang==="en"?"🔊 Read aloud":"🔊 Léemela";
   const explainLabel=lang==="en"?"💬 Explain":"💬 Explícamela";
-  return items.map((a,i)=>`<article class="news"><b>${i+1}</b><div><a href="${esc(safe(a.url))}" target="_blank" rel="noopener">${esc(a.title)}</a><small><strong>${esc(a.src)}</strong> · ${esc(publishedAt(a.date,lang))} · ${esc(when(a.date,lang))}</small>${a.description?`<p class="excerpt">${esc(a.description)}</p>`:""}<a class="original" href="${esc(safe(a.url))}" target="_blank" rel="noopener">${lang==="en"?"Read original ↗":"Leer noticia original ↗"}</a><br><button type="button" class="mini" data-read="${i}">${readLabel}</button><button type="button" class="mini" data-more="${i}">${explainLabel}</button></div>${/^https:/.test(a.image||"")?`<img src="${esc(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</article>`).join("")
+  return items.map((a,i)=>`<article class="news"><b>${i+1}</b><div><a href="${esc(safe(a.url))}" target="_blank" rel="noopener">${esc(a.title)}</a><small><strong>${esc(a.src)}</strong> · ${esc(publishedAt(a.date,lang))} · ${esc(when(a.date,lang))}</small>${a.description?`<p class="excerpt">${esc(a.description)}</p>`:""}<a class="original" href="${esc(safe(a.url))}" target="_blank" rel="noopener">${lang==="en"?"Read original ↗":"Leer noticia original ↗"}</a><br><button type="button" class="mini" title="Escuchar esta noticia en voz alta" data-read="${i}">${readLabel}</button><button type="button" class="mini" title="Pedir a Kiki una explicación de esta noticia" data-more="${i}">${explainLabel}</button></div>${/^https:/.test(a.image||"")?`<img src="${esc(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</article>`).join("")
 }
 function showNews(el,title,items,note,meta=null){
   const lang=$("nlang").value||"es",top=items.slice(0,25);lastItems=top;
@@ -474,7 +503,7 @@ async function briefing(){
 
 /* ── controles ── */
 function options(box,data,get,set){
-  $(box).innerHTML=Object.entries(data).map(([k,v])=>`<button type="button" class="opt" data-k="${k}" aria-pressed="${k===get}">${Array.isArray(v)?v[0]:v}</button>`).join("");
+  $(box).innerHTML=Object.entries(data).map(([k,v])=>`<button type="button" class="opt" data-k="${k}" aria-pressed="${k===get}" title="Filtrar noticias: ${Array.isArray(v)?v[0]:v}">${Array.isArray(v)?v[0]:v}</button>`).join("");
   $(box).onclick=e=>{const b=e.target.closest("button");if(!b)return;[...$(box).children].forEach(x=>x.setAttribute("aria-pressed",x===b));set(b.dataset.k);feed()};
 }
 options("topics",TOPICS,topic,k=>{topic=k;store.set("topic-v2",k)});
@@ -484,6 +513,10 @@ $("country").onchange=e=>{store.set(e.target.id,e.target.value);feed()};
 $("nlang").onchange=e=>{store.set("nlang",e.target.value);history=[];lastItems=[];mem.clear();feed()};
 $("city").onchange=()=>{store.set("city",$("city").value);refreshWeather($("city").value)};
 $("city").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();refreshWeather($("city").value);$("city").blur()}};
+$("helpBtn").onclick=()=>{$("helpPanel").hidden=false;$("helpClose").focus()};
+$("helpClose").onclick=()=>{$("helpPanel").hidden=true;$("helpBtn").focus()};
+$("helpPanel").onclick=e=>{if(e.target===$("helpPanel"))$("helpPanel").hidden=true};
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("helpPanel").hidden){$("helpPanel").hidden=true;$("helpBtn").focus()}});
 $("locate").onclick=useLocation;
 $("brief").onclick=briefing;
 function voice(on){voiceOn=on;store.set("voz",on?"1":"0");$("vbtn").setAttribute("aria-pressed",on);$("vbtn").textContent=on?"🔊 Voz activada":"🔈 Activar voz"}
