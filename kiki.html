@@ -148,12 +148,12 @@ footer a{color:var(--vio)}
 <footer>
   <span>© EasyLandX · Kiki</span>
   <a href="https://www.instagram.com/kiki.gatonoticias" target="_blank" rel="noopener">Instagram @kiki.gatonoticias</a>
-  <span>Noticias: GDELT · Contrasta siempre en la fuente original</span>
+  <span>Noticias: Google News RSS · Contrasta siempre en la fuente original</span>
 </footer>
 
 <script>
 "use strict";
-const API="https://news.paniaguai.workers.dev";
+const API="https://news.paniaguai.workers.dev"; // Worker Cloudflare: Google News RSS + Pollinations AI
 const MODELS=["openai/gpt-5.4-nano","openai"];
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{return localStorage.getItem("kiki-"+k)??d}catch{return d}},set(k,v){try{localStorage.setItem("kiki-"+k,v)}catch{}}};
@@ -169,34 +169,62 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function req(url,opt={},ms=15000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
   try{const r=await fetch(url,{...opt,signal:c.signal}),j=await r.json().catch(()=>null);if(!r.ok||!j)throw new Error("HTTP "+r.status);return j}finally{clearTimeout(t)}}
 
-/* ── noticias: caché → Worker → GDELT directo → última copia guardada ── */
-const mem=new Map();let gdeltNext=0;
-function when(v){const d=new Date(String(v||"").replace(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)Z$/,"$1-$2-$3T$4:$5:$6Z"));if(isNaN(d))return"";const m=Math.max(0,Math.round((Date.now()-d)/6e4));return m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:`hace ${Math.round(m/1440)} días`}
-function clean(list){const seen=new Set();return list.filter(a=>{if(!a.title||!a.url)return false;const k=norm(a.title).slice(0,60);if(seen.has(k))return false;seen.add(k);return true}).map(a=>({title:a.title.trim(),url:a.url,src:a.source||a.domain||"noticias",date:a.published||a.seendate,image:a.image||a.socialimage}))}
-async function gdelt(p){
-  const wait=Math.max(0,gdeltNext-Date.now());gdeltNext=Date.now()+wait+5500;if(wait)await sleep(wait);
-  const CC={ES:"spain",US:"unitedstates",GB:"unitedkingdom",FR:"france",DE:"germany",IT:"italy",MX:"mexico",AR:"argentina",CO:"colombia",CL:"chile"};
-  const query=[p.q||TOPICS[p.topic][1],"sourcelang:"+(p.lang==="en"?"english":"spanish"),CC[p.country]?"sourcecountry:"+CC[p.country]:""].filter(Boolean).join(" ");
-  const j=await req("https://api.gdeltproject.org/api/v2/doc/doc?mode=ArtList&format=json&sort=DateDesc&maxrecords=20&timespan="+p.timespan+"&query="+encodeURIComponent(query));
-  return j.articles||[];
+/* ── noticias: exclusivamente Google News RSS a través del Worker ── */
+const mem=new Map();
+function when(v){
+  if(!v)return "";
+  const d=new Date(v);
+  if(isNaN(d))return "";
+  const m=Math.max(0,Math.round((Date.now()-d.getTime())/60000));
+  return m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:`hace ${Math.round(m/1440)} días`;
+}
+function clean(list){
+  const seen=new Set();
+  return (Array.isArray(list)?list:[]).filter(a=>{
+    if(!a?.title||!a?.url||!/^https?:\/\//i.test(a.url))return false;
+    const k=norm(a.title).slice(0,70);
+    if(seen.has(k))return false;
+    seen.add(k);
+    return true;
+  }).map(a=>({
+    title:String(a.title).trim(),
+    url:a.url,
+    src:a.source||"Google News",
+    date:a.published||"",
+    image:a.image||""
+  }));
 }
 async function news(q=""){
-  const p={topic,timespan:span,limit:"20",lang:$("nlang").value};
-  if($("country").value)p.country=$("country").value;if(q)p.q=q;
-  const key=new URLSearchParams(p).toString(),hit=mem.get(key);
-  if(hit&&Date.now()-hit.at<3e5)return{items:hit.items};
-  let raw;
+  const p={
+    topic,
+    timespan:span,
+    limit:"25",
+    lang:$("nlang").value||"es"
+  };
+  if($("country").value)p.country=$("country").value;
+  if(q)p.q=q;
+
+  const key=new URLSearchParams(p).toString();
+  const hit=mem.get(key);
+  if(hit&&Date.now()-hit.at<3*60*1000)return {items:hit.items};
+
+  let data;
   try{
-    try{const j=await req(API+"/news?"+key);if(!Array.isArray(j.articles))throw 0;raw=j.articles}
-    catch{raw=await gdelt(p)}
+    data=await req(API+"/news?"+key,{headers:{Accept:"application/json"}},20000);
+    if(!Array.isArray(data.articles))throw new Error(data?.error?.message||"El Worker no ha devuelto artículos.");
   }catch(e){
-    let old=null;try{old=JSON.parse(store.get("n:"+key,"null"))}catch{}
-    if(old)return{items:old,saved:true};
-    throw new Error("La señal tarda en llegar. Vuelve a probar en unos segundos.");
+    let old=null;
+    try{old=JSON.parse(store.get("google-news:n:"+key,"null"))}catch{}
+    if(Array.isArray(old)&&old.length)return {items:clean(old),saved:true};
+    throw new Error("No se han podido cargar las noticias de Google News. "+(e.message||"Comprueba el Worker y vuelve a intentarlo."));
   }
-  const items=clean(raw);
-  if(items.length){mem.set(key,{at:Date.now(),items});store.set("n:"+key,JSON.stringify(items))}
-  return{items};
+
+  const items=clean(data.articles);
+  if(items.length){
+    mem.set(key,{at:Date.now(),items});
+    store.set("google-news:n:"+key,JSON.stringify(items));
+  }
+  return {items,fetchedAt:data.fetchedAt||new Date().toISOString()};
 }
 
 /* ── el tiempo (Open-Meteo) ── */
@@ -297,7 +325,7 @@ async function ask(q,given){
       const m=q.match(/\ben\s+([\p{L}][\p{L}\s-]+?)\s*[?.!]*$/u);return await showWeather(el,m?m[1]:$("city").value)}
     let sources=given,saved=false;
     if(!sources){
-      const words=q.replace(/[^\p{L}\p{N}\s]/gu," ").split(/\s+/).filter(w=>w.length>3&&!STOP.has(norm(w))).slice(0,3).join(" ");
+      const words=q.replace(/[^\p{L}\p{N}\s]/gu," ").split(/\s+/).filter(w=>w.length>3&&!STOP.has(norm(w))).slice(0,4).join(" ");
       const r=await news(words);sources=r.items.slice(0,8);saved=r.saved;
     }
     if(!sources.length)return fail(el,"Prueba con otras palabras o amplía el periodo a 7 días.");
