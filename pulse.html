@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4ff3d">
+<title>PULSE — Live intelligence by EasyLandX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--acid:#f4ff3d;--ink:#071b2c;--muted:#607184;--paper:#f8f9ee;--blue:#00d9ff;--pink:#ff38c7;--green:#32f59b;--line:rgba(7,27,44,.16);--shadow:5px 5px 0 var(--ink);font-family:'Space Grotesk',sans-serif;color:var(--ink);background:var(--acid)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;}body{background:radial-gradient(circle at 85% 0%,rgba(255,255,255,.5),transparent 25rem),linear-gradient(90deg,rgba(7,27,44,.05) 1px,transparent 1px),linear-gradient(rgba(7,27,44,.05) 1px,transparent 1px),var(--acid);background-size:auto,28px 28px,28px 28px,auto}
+button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}.shell{max-width:1440px;margin:auto;padding:0 24px 30px}.top{height:66px;display:flex;align-items:center;gap:18px;border-bottom:1px solid var(--line)}.brand{font-size:21px;font-weight:700;letter-spacing:-1.3px}.brand i{font-style:normal;background:var(--ink);color:var(--acid);padding:3px 7px;margin-right:5px}.livepill{font:11px 'DM Mono';letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px}.dot{width:8px;height:8px;border-radius:50%;background:#ff3157;box-shadow:0 0 0 4px #ff315722;animation:pulse 1.5s infinite}@keyframes pulse{50%{box-shadow:0 0 0 8px #ff315700}}.spacer{flex:1}.topbtn,.tab,.chip,.iconbtn{border:1px solid var(--ink);background:transparent;padding:9px 13px;font-size:12px;font-weight:700;box-shadow:2px 2px 0 var(--ink)}.topbtn:hover,.tab:hover,.chip:hover,.iconbtn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}.topbtn.active{background:var(--blue)}.lang{font:11px 'DM Mono';padding:8px 10px}.hero{padding:36px 0 23px;display:flex;align-items:end;justify-content:space-between;gap:24px}.eyebrow{font:11px 'DM Mono';letter-spacing:.14em;text-transform:uppercase;color:#43566a}.hero h1{font-size:clamp(38px,6vw,76px);line-height:.92;letter-spacing:-.07em;margin:12px 0 12px;max-width:800px}.hero h1 span{color:#3152ff}.hero p{margin:0;color:#43566a;max-width:600px;font-size:14px}.hero-meta{text-align:right;font:11px 'DM Mono';line-height:1.9;min-width:170px}.hero-meta strong{font-size:22px;display:block}.tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}.tab{box-shadow:none;border-radius:999px;padding:8px 16px}.tab.active{background:var(--ink);color:var(--acid)}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(310px,.8fr);gap:22px;padding-top:20px}.sectionhead{display:flex;align-items:center;gap:12px;margin:0 0 13px}.sectionhead h2{font-size:16px;margin:0;letter-spacing:-.03em}.sectionhead small{font:10px 'DM Mono';color:var(--muted);text-transform:uppercase}.feedtools{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.chip{border-radius:999px;padding:7px 12px;font-size:11px;box-shadow:none}.chip.active{background:var(--pink);border-color:var(--ink)}.storylist{display:grid;gap:10px}.story{display:grid;grid-template-columns:74px 1fr;gap:14px;padding:15px;background:rgba(248,249,238,.78);border:1px solid var(--line);transition:.15s}.story:hover{transform:translateY(-2px);box-shadow:3px 3px 0 var(--ink)}.storyindex{font:11px 'DM Mono';color:var(--muted)}.storyindex b{display:block;font-size:23px;color:var(--ink);margin-bottom:5px}.story h3{font-size:16px;line-height:1.25;margin:0 0 7px;letter-spacing:-.025em}.story p{font-size:12px;color:#4f6274;margin:0 0 10px;line-height:1.5}.storyfoot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font:10px 'DM Mono';color:var(--muted)}.story a{color:#2548db;text-decoration:none;font-weight:700}.tag{padding:3px 7px;background:#dce7ee;color:#18354a}.side{display:grid;align-content:start;gap:16px}.panel{background:var(--paper);border:1px solid var(--ink);box-shadow:var(--shadow);padding:17px}.panel.dark{background:var(--ink);color:#eff5df;--muted:#a9b7c1}.panel h2{font-size:17px;margin:0 0 12px;letter-spacing:-.04em}.briefline{font:10px 'DM Mono';color:var(--muted);margin-bottom:10px}.brieftext{font-size:13px;line-height:1.6;white-space:pre-wrap}.brieftext strong{color:var(--pink)}.trendlist{display:grid;gap:0}.trend{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.trend:first-child{border-top:0}.trend .rank{font:11px 'DM Mono';color:var(--muted);width:22px}.trend b{font-size:13px;flex:1}.trend em{font:10px 'DM Mono';font-style:normal;color:#16754e}.trend button{border:0;background:transparent;font-size:17px}.chatpanel{margin-top:22px;background:#071b2c;color:#f5f7e9;border:1px solid #071b2c;box-shadow:var(--shadow);overflow:hidden}.chathead{display:flex;align-items:center;padding:15px 18px;border-bottom:1px solid #ffffff25;gap:12px}.orb{width:34px;height:34px;border-radius:50%;background:conic-gradient(var(--blue),var(--pink),var(--acid),var(--blue));box-shadow:0 0 20px #00d9ff55}.chathead h2{font-size:16px;margin:0}.chathead p{font:10px 'DM Mono';color:#a8b7c3;margin:3px 0 0}.chatlog{height:300px;overflow:auto;padding:17px;display:flex;flex-direction:column;gap:12px}.bubble{max-width:88%;padding:11px 13px;font-size:13px;line-height:1.55;white-space:pre-wrap}.bubble.ai{background:#18344a;border:1px solid #ffffff25;align-self:flex-start}.bubble.user{background:var(--green);color:var(--ink);align-self:flex-end}.bubble a{color:var(--blue)}.thinking{color:#aab8c5;font:11px 'DM Mono';padding:8px 0}.composer{padding:12px;display:flex;gap:8px;border-top:1px solid #ffffff25}.composer textarea{flex:1;min-width:0;resize:vertical;min-height:45px;max-height:120px;background:#102b40;border:1px solid #5b7485;color:white;padding:12px;font-size:13px}.composer textarea::placeholder{color:#9aabb7}.send{background:var(--acid);border:1px solid var(--acid);font-weight:700;padding:0 19px}.quick{display:flex;gap:7px;flex-wrap:wrap;padding:0 12px 13px}.quick button{background:#17344a;color:#dce8ee;border:1px solid #496174;border-radius:99px;padding:6px 10px;font-size:10px}.status{font:10px 'DM Mono';color:var(--muted);padding:10px 0}.footer{display:flex;justify-content:space-between;gap:15px;padding:22px 0 0;font:10px 'DM Mono';color:#526477}.refresh{background:var(--blue)}.empty{padding:35px;text-align:center;background:#ffffff88;border:1px dashed var(--ink);font-size:13px}.source-note{font:10px 'DM Mono';color:var(--muted);line-height:1.6}.mobileonly{display:none}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.side .panel:first-child{grid-column:1/-1}.hero{align-items:start;flex-direction:column}.hero-meta{text-align:left;display:flex;gap:20px}.hero-meta strong{font-size:18px}.shell{padding:0 15px 25px}}
+@media(max-width:540px){.top{height:auto;min-height:60px;flex-wrap:wrap;padding:10px 0}.livepill{display:none}.topbtn{padding:8px 10px}.brand{font-size:19px}.hero{padding-top:27px}.hero h1{font-size:48px}.side{grid-template-columns:1fr}.side .panel:first-child{grid-column:auto}.story{grid-template-columns:46px 1fr;padding:12px}.story h3{font-size:14px}.chatlog{height:270px}.footer{flex-direction:column}.hero-meta{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+  <div class="brand"><i>P</i>PULSE <span style="font-weight:400;font-size:11px;letter-spacing:0">/ EASYLANDX</span></div>
+  <div class="livepill"><span class="dot"></span> LIVE SIGNALS</div>
+  <div class="spacer"></div>
+  <button class="topbtn active" id="refreshBtn">↻ <span data-i="refresh">Refresh</span></button>
+  <button class="topbtn lang" id="langBtn">ES</button>
+  <button class="topbtn" id="themeBtn" title="Switch theme">◐</button>
+</header>
+<section class="hero">
+  <div><div class="eyebrow" data-i="eyebrow">THE WORLD, IN MOTION · LIVE INTELLIGENCE</div>
+    <h1 data-i="headline">Know what’s<br><span>moving.</span></h1>
+    <p data-i="subhead">A live signal desk for news, emerging topics and the questions behind the headlines. Ask anything. Follow the story.</p>
+  </div>
+  <div class="hero-meta"><div><strong id="clock">--:--:--</strong><span data-i="localtime">LOCAL TIME · MADRID</span></div><div><strong id="updated">—</strong><span data-i="lastupdate">LAST UPDATE</span></div></div>
+</section>
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-topic="world" data-i="world">World</button>
+  <button class="tab" data-topic="technology" data-i="tech">Technology</button>
+  <button class="tab" data-topic="business" data-i="business">Business</button>
+  <button class="tab" data-topic="science" data-i="science">Science</button>
+  <button class="tab" data-topic="health" data-i="culture">Culture</button>
+  <button class="tab" data-topic="sports" data-i="sports">Sports</button>
+</nav>
+<main class="layout">
+  <section>
+    <div class="sectionhead"><h2 data-i="latest">Latest signals</h2><small id="feedLabel">WORLD · 24H</small><div class="spacer"></div><button class="iconbtn refresh" id="feedRefresh">↻</button></div>
+    <div class="feedtools">
+      <button class="chip active" data-window="24h" data-i="24h">Last 24h</button>
+      <button class="chip" data-window="7d" data-i="7d">7 days</button>
+      <button class="chip" data-window="1h" data-i="1h">Last hour</button>
+    </div>
+    <div class="storylist" id="stories"><div class="empty" data-i="loading">Connecting to live news signals…</div></div>
+    <div class="status" id="feedStatus">SOURCE: GDELT GLOBAL NEWS DATABASE · LIVE SEARCH</div>
+    <section class="chatpanel">
+      <div class="chathead"><div class="orb"></div><div><h2 data-i="asktitle">Ask Pulse</h2><p data-i="askdesc">AI RESEARCH CHAT · POLLINATIONS</p></div><div class="spacer"></div><span class="livepill"><span class="dot"></span> AI</span></div>
+      <div class="chatlog" id="chatlog">
+        <div class="bubble ai" data-i="welcome">I'm Pulse. Ask me to explain a developing story, compare perspectives, find context, or build a concise briefing. I’ll distinguish verified links from AI-generated analysis.</div>
+      </div>
+      <div class="quick">
+        <button data-prompt="Give me a concise briefing of the biggest global stories right now, with source links.">✦ <span data-i="q1">Top stories now</span></button>
+        <button data-prompt="What topics and themes are gaining momentum today? Explain why.">↗ <span data-i="q2">What's trending?</span></button>
+        <button data-prompt="Explain the most important technology and AI developments this week.">⌘ <span data-i="q3">AI & tech watch</span></button>
+        <button data-prompt="What should I watch next? Identify important stories that may develop.">◉ <span data-i="q4">What to watch</span></button>
+      </div>
+      <form class="composer" id="chatForm"><textarea id="question" rows="1" data-ph="placeholder" placeholder="Ask about a story, trend, market, person or idea…"></textarea><button class="send" type="submit">SEND ↗</button></form>
+    </section>
+  </section>
+  <aside class="side">
+    <section class="panel dark">
+      <div class="sectionhead"><h2 data-i="briefing">Your live briefing</h2><div class="spacer"></div><span class="livepill"><span class="dot"></span> LIVE</span></div>
+      <div class="briefline" id="briefTime">PULSE AI · READY</div>
+      <div class="brieftext" id="briefText" data-i="briefwelcome">Your briefing will be generated from the latest headlines. Choose a topic or ask Pulse to connect the dots.</div>
+      <button class="topbtn" style="margin-top:15px;background:var(--acid)" id="briefBtn" data-i="makebrief">✦ Generate briefing</button>
+    </section>
+    <section class="panel">
+      <div class="sectionhead"><h2 data-i="momentum">Topic radar</h2><small data-i="signals">SIGNALS</small></div>
+      <div class="trendlist" id="trends">
+        <div class="trend"><span class="rank">01</span><b>Artificial intelligence</b><em>WATCH</em></div>
+        <div class="trend"><span class="rank">02</span><b>Global economy</b><em>WATCH</em></div>
+        <div class="trend"><span class="rank">03</span><b>Climate & energy</b><em>WATCH</em></div>
+      </div>
+      <div class="source-note" style="margin-top:12px" data-i="radarnote">Topics are extracted from the current news result set. This is a signal, not a measured social-media ranking.</div>
+    </section>
+    <section class="panel">
+      <div class="sectionhead"><h2 data-i="explore">Explore the signal</h2></div>
+      <div class="trendlist">
+        <div class="trend"><span class="rank">↗</span><b>Google Trends</b><a href="https://trends.google.com/trends/trendingsearches/daily?geo=ES" target="_blank" rel="noopener">OPEN ↗</a></div>
+        <div class="trend"><span class="rank">◎</span><b>Reddit popular</b><a href="https://www.reddit.com/r/popular/" target="_blank" rel="noopener">OPEN ↗</a></div>
+        <div class="trend"><span class="rank">⌁</span><b>Hacker News</b><a href="https://news.ycombinator.com/" target="_blank" rel="noopener">OPEN ↗</a></div>
+      </div>
+      <div class="source-note" style="margin-top:10px" data-i="externalnote">External trend destinations open in a new tab.</div>
+    </section>
+  </aside>
+</main>
+<footer class="footer"><span>© EASYLANDX · PULSE PROTOTYPE</span><span id="sourceFoot">LIVE HEADLINES: GDELT · AI ANSWERS: POLLINATIONS VIA CLOUDFLARE WORKER</span><span data-i="disclaimer">AI summaries can be wrong. Check original sources.</span></footer>
+</div>
+<script>
+(() => {
+'use strict';
+const WORKER_URL='https://easylandx.paniaguai.workers.dev/';
+const LANGS={
+en:{refresh:'Refresh',eyebrow:'THE WORLD, IN MOTION · LIVE INTELLIGENCE',headline:'Know what’s<br><span>moving.</span>',subhead:'A live signal desk for news, emerging topics and the questions behind the headlines. Ask anything. Follow the story.',localtime:'LOCAL TIME · MADRID',lastupdate:'LAST UPDATE',world:'World',tech:'Technology',business:'Business',science:'Science',culture:'Culture',sports:'Sports',latest:'Latest signals','24h':'Last 24h','7d':'7 days','1h':'Last hour',loading:'Connecting to live news signals…',asktitle:'Ask Pulse',askdesc:'AI RESEARCH CHAT · POLLINATIONS',welcome:'I’m Pulse. Ask me to explain a developing story, compare perspectives, find context, or build a concise briefing. I’ll distinguish verified links from AI-generated analysis.',q1:'Top stories now',q2:'What’s trending?',q3:'AI & tech watch',q4:'What to watch',placeholder:'Ask about a story, trend, market, person or idea…',briefing:'Your live briefing',briefwelcome:'Your briefing will be generated from the latest headlines. Choose a topic or ask Pulse to connect the dots.',makebrief:'✦ Generate briefing',momentum:'Topic radar',signals:'SIGNALS',radarnote:'Topics are extracted from the current news result set. This is a signal, not a measured social-media ranking.',explore:'Explore the signal',externalnote:'External trend destinations open in a new tab.',disclaimer:'AI summaries can be wrong. Check original sources.',empty:'No stories found for this filter. Try another topic or time window.',error:'Could not load live headlines. Check your connection and try again.',source:'SOURCE: GDELT GLOBAL NEWS DATABASE · LIVE SEARCH',thinking:'Pulse is researching…',failed:'The AI service could not respond. Check the Cloudflare Worker and try again.',briefprompt:'Create a concise live news briefing from these headlines. Group the top developments, explain why they matter, note what is uncertain, and include story numbers as references. Do not invent facts or claim social trend rankings. Use clear headings and concise bullets.',system:'You are Pulse, a concise real-time news research assistant. Be transparent about limitations. You receive current headlines and metadata from a live news feed when supplied. Base factual claims about current events on those supplied headlines; if the user asks for information beyond them, clearly say when you cannot verify it. Never invent dates, figures, quotes, sources or URLs. If the feed is absent, state that you cannot verify live developments. Separate confirmed information, context and analysis. Cite supplied article URLs as markdown links when relevant. Answer in the language of the user’s message. Use readable concise formatting.'},
+es:{refresh:'Actualizar',eyebrow:'EL MUNDO EN MOVIMIENTO · INFORMACIÓN EN DIRECTO',headline:'Entiende lo que<br><span>se mueve.</span>',subhead:'Un centro de señales en directo para noticias, temas emergentes y las preguntas detrás de los titulares. Pregunta. Sigue la historia.',localtime:'HORA LOCAL · MADRID',lastupdate:'ÚLTIMA ACTUALIZACIÓN',world:'Mundo',tech:'Tecnología',business:'Economía',science:'Ciencia',culture:'Cultura',sports:'Deportes',latest:'Últimas señales','24h':'Últimas 24 h','7d':'7 días','1h':'Última hora',loading:'Conectando con las noticias en directo…',asktitle:'Pregunta a Pulse',askdesc:'CHAT DE INVESTIGACIÓN IA · POLLINATIONS',welcome:'Soy Pulse. Pídeme que explique una noticia, compare perspectivas, aporte contexto o prepare un resumen. Diferenciaré los enlaces de fuentes de mi análisis generado por IA.',q1:'Noticias principales',q2:'¿Qué es tendencia?',q3:'IA y tecnología',q4:'Qué conviene seguir',placeholder:'Pregunta sobre noticias, tendencias, mercados, personas o ideas…',briefing:'Tu resumen en directo',briefwelcome:'El resumen se generará a partir de los últimos titulares. Elige un tema o pide a Pulse que conecte los puntos.',makebrief:'✦ Generar resumen',momentum:'Radar de temas',signals:'SEÑALES',radarnote:'Los temas se extraen de los resultados de noticias actuales. Es una señal, no un ranking medido de redes sociales.',explore:'Explora las señales',externalnote:'Los destinos externos de tendencias se abren en otra pestaña.',disclaimer:'Los resúmenes de IA pueden contener errores. Consulta las fuentes.',empty:'No hay noticias para este filtro. Prueba otro tema o periodo.',error:'No se han podido cargar las noticias. Comprueba la conexión e inténtalo de nuevo.',source:'FUENTE: BASE GLOBAL DE NOTICIAS GDELT · BÚSQUEDA EN DIRECTO',thinking:'Pulse está investigando…',failed:'El servicio de IA no ha respondido. Comprueba el Worker de Cloudflare e inténtalo de nuevo.',briefprompt:'Prepara un resumen conciso de noticias en directo a partir de estos titulares. Agrupa los acontecimientos principales, explica por qué importan, señala qué no está confirmado e incluye los números de las noticias como referencias. No inventes datos ni afirmes que son rankings de tendencias sociales. Usa títulos claros y viñetas breves.',system:'Eres Pulse, un asistente de investigación de noticias en tiempo real, conciso y riguroso. Sé transparente sobre tus limitaciones. Recibirás titulares y metadatos actuales de un feed de noticias en directo cuando se proporcionen. Basa las afirmaciones sobre actualidad en esos titulares; si el usuario pregunta por algo que no aparece, indica claramente que no puedes verificarlo. Nunca inventes fechas, cifras, citas, fuentes ni URL. Si no hay feed, di que no puedes verificar la actualidad. Separa hechos confirmados, contexto y análisis. Incluye enlaces markdown a los artículos proporcionados cuando sea pertinente. Responde en el idioma del usuario. Usa formato claro y conciso.'}
+};
+let lang='en',topic='world',windowKey='24h',articles=[],history=[],busy=false,themeDark=false;
+const $=id=>document.getElementById(id), tr=k=>LANGS[lang][k]||k;
+function setLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i]').forEach(el=>{const k=el.dataset.i;if(LANGS[lang][k]!==undefined)el.innerHTML=LANGS[lang][k]});$('question').placeholder=tr('placeholder');$('langBtn').textContent=lang==='en'?'ES':'EN';$('feedStatus').textContent=tr('source');$('feedLabel').textContent=topic.toUpperCase()+' · '+windowKey.toUpperCase();}
+function clock(){const d=new Date();$('clock').textContent=d.toLocaleTimeString(lang==='es'?'es-ES':'en-GB',{hour12:false});}
+setInterval(clock,1000);clock();
+const topicQueries={world:'world',technology:'technology OR artificial intelligence OR software',business:'business OR economy OR markets OR finance',science:'science OR research OR space',health:'culture OR entertainment OR arts',sports:'sports OR football OR basketball'};
+const topicLabel={world:'World',technology:'Technology',business:'Business',science:'Science',health:'Culture',sports:'Sports'};
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function age(ts){const d=Date.now()-new Date(ts).getTime();if(!Number.isFinite(d))return '';const m=Math.max(0,Math.floor(d/60000));return m<60?m+'m':m<1440?Math.floor(m/60)+'h':Math.floor(m/1440)+'d';}
+function timeSpan(){return windowKey==='1h'?'1h':windowKey==='7d'?'7d':'24h';}
+async function loadFeed(){
+  $('stories').innerHTML='<div class="empty">'+tr('loading')+'</div>';
+  $('feedRefresh').disabled=true;
+  const query=encodeURIComponent(topicQueries[topic]||'world');
+  const url=`https://api.gdeltproject.org/api/v2/doc/doc?query=${query}&mode=ArtList&format=json&maxrecords=30&sort=HybridRel&timespan=${timeSpan()}`;
+  try{
+    const res=await fetch(url,{headers:{'Accept':'application/json'}});
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const data=await res.json();
+    articles=(data.articles||[]).filter(a=>a.title&&a.url).slice(0,30);
+    renderFeed();renderTrends();
+    $('updated').textContent=new Date().toLocaleTimeString(lang==='es'?'es-ES':'en-GB',{hour:'2-digit',minute:'2-digit',hour12:false});
+    $('feedStatus').textContent=tr('source')+' · '+articles.length+' ARTICLES';
+  }catch(e){
+    $('stories').innerHTML='<div class="empty">'+tr('error')+'<br><small>'+esc(e.message)+'</small></div>';
+    $('feedStatus').textContent='GDELT FEED · CONNECTION ERROR';
+  }finally{$('feedRefresh').disabled=false;}
+}
+function renderFeed(){
+  if(!articles.length){$('stories').innerHTML='<div class="empty">'+tr('empty')+'</div>';return;}
+  $('stories').innerHTML=articles.map((a,i)=>{
+    const source=a.domain||(()=>{try{return new URL(a.url).hostname.replace(/^www\./,'')}catch{return 'Source'}})();
+    const date=a.seendate?new Date(a.seendate):null;
+    const when=date&&!isNaN(date)?age(date):'';
+    const desc=a.socialimage?'':(a.sourcecountry||'');
+    return `<article class="story"><div class="storyindex"><b>${String(i+1).padStart(2,'0')}</b>${esc(when)}</div><div><h3>${esc(a.title)}</h3><p>${esc(desc?('Reported by '+desc+'. '):'')}Open the original report for the full article and context.</p><div class="storyfoot"><span class="tag">${esc(source)}</span><span>${esc(a.language||'')}</span><a href="${esc(a.url)}" target="_blank" rel="noopener">${lang==='es'?'LEER FUENTE':'READ SOURCE'} ↗</a><button class="chip askstory" data-index="${i}">${lang==='es'?'PREGUNTAR A PULSE':'ASK PULSE'}</button></div></div></article>`;
+  }).join('');
+  document.querySelectorAll('.askstory').forEach(b=>b.onclick=()=>ask('Explain this news story, add verified context and tell me what to watch next: '+articles[+b.dataset.index].title+' Source: '+articles[+b.dataset.index].url));
+}
+function renderTrends(){
+  const counts=new Map();
+  articles.forEach(a=>{
+    const title=(a.title||'').toLowerCase();
+    ['artificial intelligence','AI','Trump','China','Ukraine','Israel','climate','Google','OpenAI','Microsoft','election','energy','NASA','Bitcoin','Europe','Apple'].forEach(w=>{if(title.includes(w.toLowerCase()))counts.set(w,(counts.get(w)||0)+1)});
+  });
+  const list=[...counts].sort((a,b)=>b[1]-a[1]).slice(0,6);
+  $('trends').innerHTML=(list.length?list:[['Artificial intelligence',0],['Global economy',0],['Climate & energy',0]]).map(([name,n],i)=>`<div class="trend"><span class="rank">${String(i+1).padStart(2,'0')}</span><b>${esc(name)}</b><em>${n?`${n} ${lang==='es'?'MENCIONES':'HITS'}`:'WATCH'}</em><button title="Ask Pulse" data-trend="${esc(name)}">↗</button></div>`).join('');
+  $('trends').querySelectorAll('[data-trend]').forEach(b=>b.onclick=()=>ask(`What is happening with ${b.dataset.trend}? Use the latest headlines available and distinguish facts from analysis.`));
+}
+function feedContext(){return articles.slice(0,18).map((a,i)=>`${i+1}. ${a.title}\nSource: ${a.domain||''}\nDate: ${a.seendate||''}\nURL: ${a.url}`).join('\n\n');}
+function addBubble(text,who){const el=document.createElement('div');el.className='bubble '+who;el.textContent=text;$('chatlog').appendChild(el);$('chatlog').scrollTop=$('chatlog').scrollHeight;return el;}
+function extractAnswer(data){
+ let v=data?.choices?.[0]?.message?.content??data?.choices?.[0]?.text??data?.output_text??'';
+ if(Array.isArray(v))v=v.map(x=>typeof x==='string'?x:(x?.text||'')).join('');
+ if(v&&typeof v==='object')v=v.text||v.content||JSON.stringify(v);
+ return String(v||'').trim();
+}
+async function pollinations(messages){
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),55000);
+ try{
+  let response,raw='';
+  for(const model of ['openai/gpt-5.4-nano','openai']){
+   response=await fetch(WORKER_URL,{method:'POST',mode:'cors',headers:{'Content-Type':'application/json','Accept':'application/json'},signal:ctl.signal,body:JSON.stringify({model,messages,stream:false})});
+   raw=await response.text();
+   if((response.status===400||response.status===404)&&model!=='openai')continue;
+   break;
+  }
+  let data={};try{data=raw?JSON.parse(raw):{}}catch{throw new Error('Non-JSON response (HTTP '+response.status+'): '+raw.slice(0,220))}
+  if(!response.ok)throw new Error(data?.error?.message||data?.message||'HTTP '+response.status);
+  const answer=extractAnswer(data);if(!answer)throw new Error('The model returned an empty answer.');
+  return answer;
+ }finally{clearTimeout(timer);}
+}
+async function ask(question){
+ if(busy)return;
+ busy=true;addBubble(question,'user');
+ const wait=addBubble(tr('thinking'),'ai');
+ const context=feedContext();
+ const sys=tr('system')+'\n\nCURRENT LOCAL DATE: '+new Date().toISOString()+'\nSELECTED FEED: '+topic+'\nLIVE HEADLINES:\n'+(context||'No live headlines are available in this session.')+'\n\nUse these headlines as the current evidence base. Mention source links when relevant. Do not claim the feed proves a topic is trending on social media.';
+ const msgs=[{role:'system',content:sys},...history.slice(-8),{role:'user',content:question}];
+ try{
+  const answer=await pollinations(msgs);wait.remove();addBubble(answer,'ai');
+  history.push({role:'user',content:question},{role:'assistant',content:answer});
+  if(history.length>16)history=history.slice(-12);
+ }catch(e){wait.remove();addBubble(tr('failed')+' '+e.message,'ai');}
+ finally{busy=false;}
+}
+$('chatForm').addEventListener('submit',e=>{e.preventDefault();const q=$('question').value.trim();if(!q)return;$('question').value='';ask(q)});
+document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>ask(b.dataset.prompt));
+$('briefBtn').onclick=async()=>{
+ if(!articles.length){$('briefText').textContent=tr('error');return}
+ $('briefText').textContent=tr('thinking');$('briefTime').textContent='PULSE AI · '+new Date().toLocaleTimeString();
+ try{
+  const result=await pollinations([{role:'system',content:tr('system')+'\n\nLIVE HEADLINES:\n'+feedContext()},{role:'user',content:tr('briefprompt')}]);
+  $('briefText').textContent=result;
+ }catch(e){$('briefText').textContent=tr('failed')+' '+e.message}
+};
+document.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>{topic=b.dataset.topic;document.querySelectorAll('[data-topic]').forEach(x=>x.classList.toggle('active',x===b));setLang();loadFeed()});
+document.querySelectorAll('[data-window]').forEach(b=>b.onclick=()=>{windowKey=b.dataset.window;document.querySelectorAll('[data-window]').forEach(x=>x.classList.toggle('active',x===b));loadFeed()});
+$('refreshBtn').onclick=$('feedRefresh').onclick=loadFeed;
+$('langBtn').onclick=()=>{lang=lang==='en'?'es':'en';setLang();renderFeed();renderTrends();};
+$('themeBtn').onclick=()=>{themeDark=!themeDark;document.body.style.filter=themeDark?'invert(.88) hue-rotate(180deg)':'none';document.querySelectorAll('img').forEach(x=>x.style.filter=themeDark?'invert(1)':'none')};
+setLang();loadFeed();
+})();
+</script>
+</body>
+</html>
