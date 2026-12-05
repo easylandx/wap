@@ -1,299 +1,288 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f4ff3d">
-<title>PULSE — Live intelligence by EasyLandX</title>
+<meta name="theme-color" content="#101a2b">
+<title>PULSE · Noticias con PULSE</title>
+<meta name="description" content="PULSE reúne noticias en directo y conversación con IA. PULSE te cuenta las respuestas en voz alta.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--acid:#f4ff3d;--ink:#071b2c;--muted:#607184;--paper:#f8f9ee;--blue:#00d9ff;--pink:#ff38c7;--green:#32f59b;--line:rgba(7,27,44,.16);--shadow:5px 5px 0 var(--ink);font-family:'Space Grotesk',sans-serif;color:var(--ink);background:var(--acid)}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;}body{background:radial-gradient(circle at 85% 0%,rgba(255,255,255,.5),transparent 25rem),linear-gradient(90deg,rgba(7,27,44,.05) 1px,transparent 1px),linear-gradient(rgba(7,27,44,.05) 1px,transparent 1px),var(--acid);background-size:auto,28px 28px,28px 28px,auto}
-button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}.shell{max-width:1440px;margin:auto;padding:0 24px 30px}.top{height:66px;display:flex;align-items:center;gap:18px;border-bottom:1px solid var(--line)}.brand{font-size:21px;font-weight:700;letter-spacing:-1.3px}.brand i{font-style:normal;background:var(--ink);color:var(--acid);padding:3px 7px;margin-right:5px}.livepill{font:11px 'DM Mono';letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px}.dot{width:8px;height:8px;border-radius:50%;background:#ff3157;box-shadow:0 0 0 4px #ff315722;animation:pulse 1.5s infinite}@keyframes pulse{50%{box-shadow:0 0 0 8px #ff315700}}.spacer{flex:1}.topbtn,.tab,.chip,.iconbtn{border:1px solid var(--ink);background:transparent;padding:9px 13px;font-size:12px;font-weight:700;box-shadow:2px 2px 0 var(--ink)}.topbtn:hover,.tab:hover,.chip:hover,.iconbtn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}.topbtn.active{background:var(--blue)}.lang{font:11px 'DM Mono';padding:8px 10px}.hero{padding:36px 0 23px;display:flex;align-items:end;justify-content:space-between;gap:24px}.eyebrow{font:11px 'DM Mono';letter-spacing:.14em;text-transform:uppercase;color:#43566a}.hero h1{font-size:clamp(38px,6vw,76px);line-height:.92;letter-spacing:-.07em;margin:12px 0 12px;max-width:800px}.hero h1 span{color:#3152ff}.hero p{margin:0;color:#43566a;max-width:600px;font-size:14px}.hero-meta{text-align:right;font:11px 'DM Mono';line-height:1.9;min-width:170px}.hero-meta strong{font-size:22px;display:block}.tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}.tab{box-shadow:none;border-radius:999px;padding:8px 16px}.tab.active{background:var(--ink);color:var(--acid)}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(310px,.8fr);gap:22px;padding-top:20px}.sectionhead{display:flex;align-items:center;gap:12px;margin:0 0 13px}.sectionhead h2{font-size:16px;margin:0;letter-spacing:-.03em}.sectionhead small{font:10px 'DM Mono';color:var(--muted);text-transform:uppercase}.feedtools{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}.filterbar{display:flex;gap:9px;align-items:end;flex-wrap:wrap;margin:0 0 14px;padding:12px;background:rgba(248,249,238,.65);border:1px solid var(--line)}.filterbar label{display:grid;gap:5px;font:10px "DM Mono";color:var(--muted);min-width:125px}.filterbar select,.searchform input{height:34px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);padding:6px 9px;font:12px "Space Grotesk",sans-serif;min-width:120px}.searchform{display:flex;gap:6px;align-items:center;flex:1;min-width:220px}.searchform input{flex:1;min-width:100px}.searchform .chip{height:34px}.filterbar .chip{background:var(--acid)}.chip{border-radius:999px;padding:7px 12px;font-size:11px;box-shadow:none}.chip.active{background:var(--pink);border-color:var(--ink)}.cache-note{padding:9px 12px;margin:0 0 10px;border:1px solid #b68b00;background:#fff3bf;color:#554000;font-size:12px;line-height:1.45}.storylist{display:grid;gap:10px}.story{display:grid;grid-template-columns:74px 1fr;gap:14px;padding:15px;background:rgba(248,249,238,.78);border:1px solid var(--line);transition:.15s}.story:hover{transform:translateY(-2px);box-shadow:3px 3px 0 var(--ink)}.storyindex{font:11px 'DM Mono';color:var(--muted)}.storyindex b{display:block;font-size:23px;color:var(--ink);margin-bottom:5px}.story h3{font-size:16px;line-height:1.25;margin:0 0 7px;letter-spacing:-.025em}.story p{font-size:12px;color:#4f6274;margin:0 0 10px;line-height:1.5}.storyfoot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font:10px 'DM Mono';color:var(--muted)}.story a{color:#2548db;text-decoration:none;font-weight:700}.tag{padding:3px 7px;background:#dce7ee;color:#18354a}.side{display:grid;align-content:start;gap:16px}.panel{background:var(--paper);border:1px solid var(--ink);box-shadow:var(--shadow);padding:17px}.panel.dark{background:var(--ink);color:#eff5df;--muted:#a9b7c1}.panel h2{font-size:17px;margin:0 0 12px;letter-spacing:-.04em}.briefline{font:10px 'DM Mono';color:var(--muted);margin-bottom:10px}.brieftext{font-size:13px;line-height:1.6;white-space:pre-wrap}.brieftext strong{color:var(--pink)}.trendlist{display:grid;gap:0}.trend{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.trend:first-child{border-top:0}.trend .rank{font:11px 'DM Mono';color:var(--muted);width:22px}.trend b{font-size:13px;flex:1}.trend em{font:10px 'DM Mono';font-style:normal;color:#16754e}.trend button{border:0;background:transparent;font-size:17px}.chatpanel{margin-top:22px;background:#071b2c;color:#f5f7e9;border:1px solid #071b2c;box-shadow:var(--shadow);overflow:hidden}.chathead{display:flex;align-items:center;padding:15px 18px;border-bottom:1px solid #ffffff25;gap:12px}.orb{width:34px;height:34px;border-radius:50%;background:conic-gradient(var(--blue),var(--pink),var(--acid),var(--blue));box-shadow:0 0 20px #00d9ff55}.chathead h2{font-size:16px;margin:0}.chathead p{font:10px 'DM Mono';color:#a8b7c3;margin:3px 0 0}.chatlog{height:300px;overflow:auto;padding:17px;display:flex;flex-direction:column;gap:12px}.bubble{max-width:88%;padding:11px 13px;font-size:13px;line-height:1.55;white-space:pre-wrap}.bubble.ai{background:#18344a;border:1px solid #ffffff25;align-self:flex-start}.bubble.user{background:var(--green);color:var(--ink);align-self:flex-end}.bubble a{color:var(--blue)}.thinking{color:#aab8c5;font:11px 'DM Mono';padding:8px 0}.composer{padding:12px;display:flex;gap:8px;border-top:1px solid #ffffff25}.composer textarea{flex:1;min-width:0;resize:vertical;min-height:45px;max-height:120px;background:#102b40;border:1px solid #5b7485;color:white;padding:12px;font-size:13px}.composer textarea::placeholder{color:#9aabb7}.send{background:var(--acid);border:1px solid var(--acid);font-weight:700;padding:0 19px}.quick{display:flex;gap:7px;flex-wrap:wrap;padding:0 12px 13px}.quick button{background:#17344a;color:#dce8ee;border:1px solid #496174;border-radius:99px;padding:6px 10px;font-size:10px}.status{font:10px 'DM Mono';color:var(--muted);padding:10px 0}.footer{display:flex;justify-content:space-between;gap:15px;padding:22px 0 0;font:10px 'DM Mono';color:#526477}.refresh{background:var(--blue)}.empty{padding:35px;text-align:center;background:#ffffff88;border:1px dashed var(--ink);font-size:13px}.source-note{font:10px 'DM Mono';color:var(--muted);line-height:1.6}.mobileonly{display:none}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.side .panel:first-child{grid-column:1/-1}.hero{align-items:start;flex-direction:column}.hero-meta{text-align:left;display:flex;gap:20px}.hero-meta strong{font-size:18px}.shell{padding:0 15px 25px}}
-@media(max-width:540px){.top{height:auto;min-height:60px;flex-wrap:wrap;padding:10px 0}.livepill{display:none}.topbtn{padding:8px 10px}.brand{font-size:19px}.hero{padding-top:27px}.hero h1{font-size:48px}.side{grid-template-columns:1fr}.side .panel:first-child{grid-column:auto}.story{grid-template-columns:46px 1fr;padding:12px}.story h3{font-size:14px}.chatlog{height:270px}.footer{flex-direction:column}.hero-meta{font-size:10px}}
+:root{color-scheme:dark;--bg:#0b1422;--panel:#111f32;--panel2:#172941;--line:#263b55;--text:#edf4fa;--muted:#91a5ba;--mint:#8af0d2;--blue:#80baff;--orange:#ff9b72;--shadow:0 18px 55px #0003;font-family:Manrope,system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text)}body{min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#1b3853 0,transparent 34rem),var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}
+.app{max-width:1600px;margin:auto;padding:0 22px 22px}.topbar{height:68px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800;letter-spacing:-1px}.brandmark{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--mint),var(--blue));display:grid;place-items:center;color:#0b1928;font-size:17px;font-weight:800}
+.tagline{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}.topspacer{flex:1}.live{font:10px 'DM Mono';letter-spacing:.12em;color:var(--mint);display:flex;align-items:center;gap:8px}.live:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 5px #8af0d21a;animation:blink 1.8s infinite}@keyframes blink{50%{opacity:.35}}
+.topbtn,.smallbtn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 11px;font-size:12px}.topbtn:hover,.smallbtn:hover{border-color:var(--mint)}
+.workspace{display:grid;grid-template-columns:230px minmax(400px,1fr) 250px;gap:18px;padding-top:18px;min-height:calc(100vh - 90px)}
+.left,.right{min-width:0}.avatar-card,.filters-card,.feedhead,.composer-wrap{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.avatar-card{position:sticky;top:18px;padding:18px 15px;text-align:center;overflow:hidden}.avatar-card:before{content:"";position:absolute;inset:0 0 auto;height:130px;background:radial-gradient(ellipse at center,#3d799255,transparent 72%);pointer-events:none}
+.avatar-stage{height:190px;display:grid;place-items:center;position:relative}
+.avatar-orbit{position:absolute;width:162px;height:162px;border:1px solid #8af0d244;border-radius:50%;animation:orbit 18s linear infinite}
+.avatar-orbit:before,.avatar-orbit:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 15px var(--mint)}.avatar-orbit:before{top:17px;left:25px}.avatar-orbit:after{bottom:22px;right:13px;background:var(--blue);box-shadow:0 0 15px var(--blue)}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.avatar{width:118px;height:118px;border-radius:38% 62% 55% 45%/45% 42% 58% 55%;background:linear-gradient(145deg,#a4ffe2,#65b8e9 55%,#7d86dc);box-shadow:0 0 55px #79e7d955,inset -12px -12px 25px #344c8a55;position:relative;display:grid;place-items:center;animation:float 4s ease-in-out infinite;transition:transform .25s}
+@keyframes float{50%{transform:translateY(-7px) rotate(2deg)}}
+.avatar:before{content:"";position:absolute;inset:12px;border:1px solid #ffffff55;border-radius:inherit}
+.face{width:65px;height:50px;position:relative;display:flex;justify-content:space-between;padding:8px 7px 0}
+.eye{width:9px;height:13px;border-radius:50%;background:#10243a;box-shadow:0 0 8px #fff8}
+.mouth{position:absolute;left:50%;top:33px;transform:translateX(-50%);width:18px;height:7px;border-radius:0 0 12px 12px;background:#18344b;transition:height .12s}
+.speaking .avatar{animation:float .8s ease-in-out infinite,glow .7s ease-in-out infinite alternate}
+.speaking .mouth{height:15px;border-radius:50%;animation:talk .22s ease-in-out infinite alternate}
+@keyframes talk{to{height:4px;width:13px}}@keyframes glow{to{box-shadow:0 0 75px #8af0d2aa,inset -12px -12px 25px #344c8a55}}
+.avatar-name{font-size:19px;font-weight:800;margin:3px 0}.avatar-role{font:10px 'DM Mono';letter-spacing:.1em;color:var(--mint);text-transform:uppercase}
+.avatar-status{margin:16px 0 13px;color:var(--muted);font-size:12px;line-height:1.55;min-height:38px}
+.voice-row{display:flex;gap:7px}.voice-row button{flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 7px;background:#172a40;font-size:11px}.voice-row button.primary{background:var(--mint);color:#0b1c2a;border-color:var(--mint);font-weight:800}
+.voice-note{font-size:10px;color:var(--muted);line-height:1.5;margin:13px 2px 0}
+.center{min-width:0;display:flex;flex-direction:column;min-height:calc(100vh - 110px)}
+.feedhead{padding:16px 18px;margin-bottom:12px;display:flex;align-items:center;gap:12px}.feedhead h1{font-size:19px;margin:0;letter-spacing:-.6px}.feedhead p{font-size:11px;color:var(--muted);margin:4px 0 0}.feedmeta{margin-left:auto;text-align:right;font:10px 'DM Mono';color:var(--muted)}
+.chatlog{display:flex;flex-direction:column;gap:12px;padding:2px 2px 14px;flex:1;min-height:260px}
+.welcome{padding:17px 18px;border:1px solid #8af0d233;background:linear-gradient(120deg,#172e43,#14243a);border-radius:15px;line-height:1.6;font-size:13px;color:#dceaf2}.welcome strong{color:var(--mint)}
+.news-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.news-card{min-width:0;background:#111f32;border:1px solid var(--line);border-radius:14px;padding:14px;transition:.18s}
+.news-card:hover{border-color:#6fbaa9;transform:translateY(-2px)}
+.news-card .num{font:10px 'DM Mono';color:var(--mint);margin-bottom:8px}.news-card h3{font-size:13px;line-height:1.45;margin:0 0 9px;font-weight:700;overflow-wrap:anywhere}
+.news-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:10px 'DM Mono';color:var(--muted)}
+.news-foot .source{color:#c0d0dc}.news-actions{display:flex;gap:7px;margin-top:11px}.news-actions button{border:1px solid var(--line);background:#192d43;border-radius:8px;padding:6px 9px;font-size:10px}.news-actions button:hover{border-color:var(--mint)}
+.chat-msg{max-width:92%;border-radius:14px;padding:13px 15px;font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-msg.user{align-self:flex-end;background:#24516a;color:white;border-bottom-right-radius:4px}
+.chat-msg.ai{align-self:flex-start;background:#f0f3e9;color:#152638;border-bottom-left-radius:4px;max-width:100%}
+.chat-msg.ai a{color:#126c66;text-decoration:underline}
+.chat-msg .msglabel{font:10px 'DM Mono';color:#587080;margin-bottom:6px;text-transform:uppercase}
+.composer-wrap{padding:10px;margin-top:auto;position:sticky;bottom:10px}
+.composer{display:flex;align-items:flex-end;gap:8px}.composer textarea{resize:none;min-height:44px;max-height:120px;flex:1;min-width:0;border:1px solid var(--line);border-radius:11px;background:#0b192a;padding:12px;font-size:13px;outline:none}.composer textarea:focus{border-color:var(--mint)}
+.send{border:0;border-radius:11px;background:var(--mint);color:#0a1a28;font-weight:800;padding:0 17px;height:44px}.send:disabled{opacity:.5;cursor:wait}
+.composer-hint{font:10px 'DM Mono';color:var(--muted);padding:8px 3px 0}
+.right{display:flex;flex-direction:column;gap:12px}.filters-card{padding:16px;position:sticky;top:18px}.filters-card h2{font-size:15px;margin:0 0 15px}.field{display:grid;gap:6px;margin-bottom:13px}.field label{font:10px 'DM Mono';color:var(--muted);letter-spacing:.08em;text-transform:uppercase}.field select,.field input{width:100%;background:#0b192a;border:1px solid var(--line);border-radius:9px;padding:10px;font-size:12px;outline:none}.field select:focus,.field input:focus{border-color:var(--mint)}
+.topic-list{display:grid;grid-template-columns:1fr 1fr;gap:6px}.topic{border:1px solid var(--line);border-radius:9px;padding:8px 6px;background:#0d1b2c;font-size:11px}.topic.active{background:#244a52;border-color:var(--mint);color:var(--mint);font-weight:700}
+.filter-actions{display:flex;gap:7px;margin-top:6px}.filter-actions button{flex:1;border-radius:9px;padding:9px 7px;font-size:11px}.apply{background:var(--mint);color:#0b1b29;border:1px solid var(--mint);font-weight:800}.reset{background:transparent;border:1px solid var(--line)}
+.status{font:10px 'DM Mono';color:var(--muted);line-height:1.6;margin:0 3px}.empty{padding:25px 16px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:12px;text-align:center;line-height:1.6}
+.typing{display:flex;align-items:center;gap:5px}.typing i{width:5px;height:5px;border-radius:50%;background:#527d83;animation:dot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}@keyframes dot{50%{opacity:.25;transform:translateY(-3px)}}
+.footer{padding:13px 2px 0;color:#6e8498;font:9px 'DM Mono';display:flex;justify-content:space-between;gap:10px}
+@media(max-width:1050px){.workspace{grid-template-columns:190px minmax(330px,1fr) 220px;gap:12px}.avatar-stage{height:165px}.avatar{width:105px;height:105px}.avatar-orbit{width:145px;height:145px}}
+@media(max-width:800px){.app{padding:0 12px 16px}.workspace{grid-template-columns:1fr;min-height:0}.left{order:0}.center{order:1;min-height:65vh}.right{order:2}.avatar-card{position:relative;top:auto;display:grid;grid-template-columns:105px 1fr;align-items:center;text-align:left;padding:10px 13px;gap:10px}.avatar-stage{height:100px;width:100px}.avatar{width:76px;height:76px;border-radius:42% 58% 52% 48%}.avatar:before{inset:8px}.avatar-orbit{width:95px;height:95px}.face{transform:scale(.7)}.avatar-info{min-width:0}.avatar-name{font-size:16px}.avatar-status{margin:5px 0 7px;min-height:0;font-size:11px}.voice-row{max-width:230px}.voice-note{display:none}.right{display:block}.filters-card{position:relative;top:auto}.filters-card h2{margin-bottom:10px}.topic-list{grid-template-columns:repeat(3,1fr)}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{margin-bottom:10px}.news-grid{grid-template-columns:1fr 1fr}.topbar{height:58px}.tagline{display:none}}
+@media(max-width:520px){.news-grid{grid-template-columns:1fr}.feedhead{padding:13px}.feedhead h1{font-size:16px}.feedmeta{font-size:9px}.chat-msg{max-width:96%}.topic-list{grid-template-columns:1fr 1fr}.field-row{grid-template-columns:1fr 1fr}.footer{flex-direction:column}.live{display:none}.brand{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="shell">
-<header class="top">
-  <div class="brand"><i>P</i>PULSE <span style="font-weight:400;font-size:11px;letter-spacing:0">/ EASYLANDX</span></div>
-  <div class="livepill"><span class="dot"></span> LIVE SIGNALS</div>
-  <div class="spacer"></div>
-  <button class="topbtn active" id="refreshBtn">↻ <span data-i="refresh">Refresh</span></button>
-  <button class="topbtn lang" id="langBtn">ES</button>
-  <button class="topbtn" id="themeBtn" title="Switch theme">◐</button>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><span class="brandmark">N</span>PULSE</div>
+  <div class="tagline">Noticias · contexto · conversación</div>
+  <div class="topspacer"></div><span class="live">EN DIRECTO</span>
+  <button class="topbtn" id="refresh">↻ Actualizar</button>
+  <button class="topbtn" id="voiceToggle" aria-pressed="true">🔊 Voz activa</button>
 </header>
-<section class="hero">
-  <div><div class="eyebrow" data-i="eyebrow">THE WORLD, IN MOTION · LIVE INTELLIGENCE</div>
-    <h1 data-i="headline">Know what’s<br><span>moving.</span></h1>
-    <p data-i="subhead">A live signal desk for news, emerging topics and the questions behind the headlines. Ask anything. Follow the story.</p>
-  </div>
-  <div class="hero-meta"><div><strong id="clock">--:--:--</strong><span data-i="localtime">LOCAL TIME · MADRID</span></div><div><strong id="updated">—</strong><span data-i="lastupdate">LAST UPDATE</span></div></div>
-</section>
-<nav class="tabs" id="tabs">
-  <button class="tab active" data-topic="world" data-i="world">World</button>
-  <button class="tab" data-topic="technology" data-i="tech">Technology</button>
-  <button class="tab" data-topic="business" data-i="business">Business</button>
-  <button class="tab" data-topic="science" data-i="science">Science</button>
-  <button class="tab" data-topic="culture" data-i="culture">Culture</button>
-  <button class="tab" data-topic="sports" data-i="sports">Sports</button>
-</nav>
-<main class="layout">
-  <section>
-    <div class="sectionhead"><h2 data-i="latest">Latest signals</h2><small id="feedLabel">WORLD · 24H</small><div class="spacer"></div><button class="iconbtn refresh" id="feedRefresh">↻</button></div>
-    <div class="feedtools">
-      <button class="chip active" data-window="24h" data-i="24h">Last 24h</button>
-      <button class="chip" data-window="7d" data-i="7d">7 days</button>
-      <button class="chip" data-window="1h" data-i="1h">Last hour</button>
-    </div>
-    <div class="filterbar">
-      <label><span id="countryLabel">COUNTRY</span><select id="countryFilter">
-        <option value="">Worldwide</option><option value="ES">Spain</option><option value="US">United States</option><option value="GB">United Kingdom</option><option value="MX">Mexico</option><option value="FR">France</option><option value="DE">Germany</option><option value="IT">Italy</option><option value="BR">Brazil</option><option value="IN">India</option><option value="JP">Japan</option>
-      </select></label>
-      <label><span id="newsLangLabel">NEWS LANGUAGE</span><select id="newsLangFilter">
-        <option value="">All languages</option><option value="es">Spanish</option><option value="en">English</option>
-      </select></label>
-      <form id="searchForm" class="searchform">
-        <input id="newsSearch" type="search" placeholder="Search news…" maxlength="100">
-        <button class="chip" type="submit" id="searchBtn">SEARCH ↗</button>
-        <button class="chip" type="button" id="clearSearch">CLEAR</button>
-      </form>
-    </div>
-    <div class="storylist" id="stories"><div class="empty" data-i="loading">Connecting to live news signals…</div></div>
-    <div class="status" id="feedStatus">SOURCE: GDELT GLOBAL NEWS DATABASE · LIVE SEARCH</div>
-    <section class="chatpanel">
-      <div class="chathead"><div class="orb"></div><div><h2 data-i="asktitle">Ask Pulse</h2><p data-i="askdesc">AI RESEARCH CHAT · POLLINATIONS</p></div><div class="spacer"></div><span class="livepill"><span class="dot"></span> AI</span></div>
-      <div class="chatlog" id="chatlog">
-        <div class="bubble ai" data-i="welcome">I'm Pulse. Ask me to explain a developing story, compare perspectives, find context, or build a concise briefing. I’ll distinguish verified links from AI-generated analysis.</div>
+
+<main class="workspace">
+  <aside class="left">
+    <section class="avatar-card" id="avatarCard">
+      <div class="avatar-stage">
+        <div class="avatar-orbit"></div>
+        <div class="avatar" aria-label="Avatar animado PULSE">
+          <div class="face"><i class="eye"></i><i class="eye"></i><i class="mouth"></i></div>
+        </div>
       </div>
-      <div class="quick">
-        <button data-prompt="Give me a concise briefing of the biggest global stories right now, with source links.">✦ <span data-i="q1">Top stories now</span></button>
-        <button data-prompt="What topics and themes are gaining momentum today? Explain why.">↗ <span data-i="q2">What's trending?</span></button>
-        <button data-prompt="Explain the most important technology and AI developments this week.">⌘ <span data-i="q3">AI & tech watch</span></button>
-        <button data-prompt="What should I watch next? Identify important stories that may develop.">◉ <span data-i="q4">What to watch</span></button>
+      <div class="avatar-info">
+        <div class="avatar-name">PULSE</div>
+        <div class="avatar-role">Tu voz informativa</div>
+        <div class="avatar-status" id="avatarStatus">Estoy aquí. Te contaré en voz alta las respuestas del chat.</div>
+        <div class="voice-row">
+          <button class="primary" id="stopVoice">Ⅱ Detener voz</button>
+          <button id="replayVoice">↻ Repetir</button>
+        </div>
       </div>
-      <form class="composer" id="chatForm"><textarea id="question" rows="1" data-ph="placeholder" placeholder="Ask about a story, trend, market, person or idea…"></textarea><button class="send" type="submit">SEND ↗</button></form>
-    </section>
-  </section>
-  <aside class="side">
-    <section class="panel dark">
-      <div class="sectionhead"><h2 data-i="briefing">Your live briefing</h2><div class="spacer"></div><span class="livepill"><span class="dot"></span> LIVE</span></div>
-      <div class="briefline" id="briefTime">PULSE AI · READY</div>
-      <div class="brieftext" id="briefText" data-i="briefwelcome">Your briefing will be generated from the latest headlines. Choose a topic or ask Pulse to connect the dots.</div>
-      <button class="topbtn" style="margin-top:15px;background:var(--acid)" id="briefBtn" data-i="makebrief">✦ Generate briefing</button>
-    </section>
-    <section class="panel">
-      <div class="sectionhead"><h2 data-i="momentum">Topic radar</h2><small data-i="signals">SIGNALS</small></div>
-      <div class="trendlist" id="trends">
-        <div class="trend"><span class="rank">01</span><b>Artificial intelligence</b><em>WATCH</em></div>
-        <div class="trend"><span class="rank">02</span><b>Global economy</b><em>WATCH</em></div>
-        <div class="trend"><span class="rank">03</span><b>Climate & energy</b><em>WATCH</em></div>
-      </div>
-      <div class="source-note" style="margin-top:12px" data-i="radarnote">Topics are extracted from the current news result set. This is a signal, not a measured social-media ranking.</div>
-    </section>
-    <section class="panel">
-      <div class="sectionhead"><h2 data-i="explore">Explore the signal</h2></div>
-      <div class="trendlist">
-        <div class="trend"><span class="rank">↗</span><b>Google Trends</b><a href="https://trends.google.com/trends/trendingsearches/daily?geo=ES" target="_blank" rel="noopener">OPEN ↗</a></div>
-        <div class="trend"><span class="rank">◎</span><b>Reddit popular</b><a href="https://www.reddit.com/r/popular/" target="_blank" rel="noopener">OPEN ↗</a></div>
-        <div class="trend"><span class="rank">⌁</span><b>Hacker News</b><a href="https://news.ycombinator.com/" target="_blank" rel="noopener">OPEN ↗</a></div>
-      </div>
-      <div class="source-note" style="margin-top:10px" data-i="externalnote">External trend destinations open in a new tab.</div>
+      <p class="voice-note">PULSE utiliza la voz disponible en tu navegador. Puedes activar o detener la lectura cuando quieras.</p>
     </section>
   </aside>
+
+  <section class="center">
+    <div class="feedhead">
+      <div><h1>Tu actualidad, en un solo lugar</h1><p id="feedSubtitle">Noticias seleccionadas según tus preferencias</p></div>
+      <div class="feedmeta"><span id="feedCount">—</span><br><span id="updated">Conectando…</span></div>
+    </div>
+    <div class="chatlog" id="chatlog" aria-live="polite">
+      <div class="welcome"><strong>Hola, soy PULSE.</strong> Estás en PULSE. Aquí tienes las noticias; puedes pedirme contexto, comparaciones o un resumen de cualquier historia. Mis respuestas se leerán en voz alta.</div>
+      <div class="empty" id="loading">Cargando noticias en directo…</div>
+    </div>
+    <div class="composer-wrap">
+      <form class="composer" id="chatForm">
+        <textarea id="question" rows="1" placeholder="Pregunta sobre una noticia o un tema…" aria-label="Escribe tu pregunta"></textarea>
+        <button class="send" id="send" type="submit">Enviar ↗</button>
+      </form>
+      <div class="composer-hint">INTRO para enviar · SHIFT + INTRO para nueva línea</div>
+    </div>
+    <footer class="footer"><span>PULSE · Una creación de EasyLandX</span><span>Las respuestas de IA pueden contener errores. Consulta las fuentes originales.</span></footer>
+  </section>
+
+  <aside class="right">
+    <section class="filters-card">
+      <h2>Personaliza tu radar</h2>
+      <div class="field">
+        <label>Temas</label>
+        <div class="topic-list" id="topics">
+          <button class="topic active" data-topic="world">🌍 Mundo</button>
+          <button class="topic" data-topic="technology">✳ Tecnología</button>
+          <button class="topic" data-topic="business">◈ Economía</button>
+          <button class="topic" data-topic="science">⚛ Ciencia</button>
+          <button class="topic" data-topic="culture">✦ Cultura</button>
+          <button class="topic" data-topic="sports">◎ Deportes</button>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="country">País</label>
+          <select id="country">
+            <option value="">Todo el mundo</option><option value="ES" selected>España</option><option value="US">Estados Unidos</option><option value="GB">Reino Unido</option><option value="MX">México</option><option value="AR">Argentina</option><option value="CO">Colombia</option><option value="CL">Chile</option><option value="FR">Francia</option><option value="DE">Alemania</option><option value="IT">Italia</option><option value="BR">Brasil</option><option value="IN">India</option><option value="JP">Japón</option>
+          </select>
+        </div>
+        <div class="field"><label for="period">Periodo</label>
+          <select id="period"><option value="1h">Última hora</option><option value="24h" selected>24 horas</option><option value="7d">7 días</option></select>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="language">Idioma</label>
+          <select id="language"><option value="es" selected>Español</option><option value="en">Inglés</option></select>
+        </div>
+        <div class="field"><label for="limit">Noticias</label>
+          <select id="limit"><option value="10">10</option><option value="20" selected>20</option><option value="30">30</option><option value="50">50</option></select>
+        </div>
+      </div>
+      <div class="field"><label for="search">Buscar noticias</label><input id="search" type="search" placeholder="Ej. inteligencia artificial"></div>
+      <div class="filter-actions"><button class="apply" id="apply">Aplicar filtros</button><button class="reset" id="reset">Restablecer</button></div>
+    </section>
+    <p class="status" id="status">Fuente: Worker de noticias · GDELT<br>Asistente: Pollinations AI vía Cloudflare Worker</p>
+  </aside>
 </main>
-<footer class="footer"><span>© EASYLANDX · PULSE PROTOTYPE</span><span id="sourceFoot">LIVE HEADLINES: GDELT · AI ANSWERS: POLLINATIONS VIA CLOUDFLARE WORKER</span><span data-i="disclaimer">AI summaries can be wrong. Check original sources.</span></footer>
 </div>
+
 <script>
 (() => {
 'use strict';
-const WORKER_URL='https://news.paniaguai.workers.dev/';
-const NEWS_URL='https://news.paniaguai.workers.dev/news';
-const LANGS={
-en:{refresh:'Refresh',eyebrow:'THE WORLD, IN MOTION · LIVE INTELLIGENCE',headline:'Know what’s<br><span>moving.</span>',subhead:'A live signal desk for news, emerging topics and the questions behind the headlines. Ask anything. Follow the story.',localtime:'LOCAL TIME · MADRID',lastupdate:'LAST UPDATE',world:'World',tech:'Technology',business:'Business',science:'Science',culture:'Culture',sports:'Sports',latest:'Latest signals','24h':'Last 24h','7d':'7 days','1h':'Last hour',loading:'Connecting to live news signals…',asktitle:'Ask Pulse',askdesc:'AI RESEARCH CHAT · POLLINATIONS',welcome:'I’m Pulse. Ask me to explain a developing story, compare perspectives, find context, or build a concise briefing. I’ll distinguish verified links from AI-generated analysis.',q1:'Top stories now',q2:'What’s trending?',q3:'AI & tech watch',q4:'What to watch',placeholder:'Ask about a story, trend, market, person or idea…',briefing:'Your live briefing',briefwelcome:'Your briefing will be generated from the latest headlines. Choose a topic or ask Pulse to connect the dots.',makebrief:'✦ Generate briefing',momentum:'Topic radar',signals:'SIGNALS',radarnote:'Topics are extracted from the current news result set. This is a signal, not a measured social-media ranking.',explore:'Explore the signal',externalnote:'External trend destinations open in a new tab.',disclaimer:'AI summaries can be wrong. Check original sources.',empty:'No stories found for this filter. Try another topic or time window.',error:'Could not load live headlines. Check your connection and try again.',source:'SOURCE: GDELT GLOBAL NEWS DATABASE · LIVE SEARCH',thinking:'Pulse is researching…',failed:'The AI service could not respond. Check the Cloudflare Worker and try again.',briefprompt:'Create a concise live news briefing from these headlines. Group the top developments, explain why they matter, note what is uncertain, and include story numbers as references. Do not invent facts or claim social trend rankings. Use clear headings and concise bullets.',system:'You are Pulse, a concise real-time news research assistant. Be transparent about limitations. You receive current headlines and metadata from a live news feed when supplied. Base factual claims about current events on those supplied headlines; if the user asks for information beyond them, clearly say when you cannot verify it. Never invent dates, figures, quotes, sources or URLs. If the feed is absent, state that you cannot verify live developments. Separate confirmed information, context and analysis. Cite supplied article URLs as markdown links when relevant. Answer in the language of the user’s message. Use readable concise formatting.'},
-es:{refresh:'Actualizar',eyebrow:'EL MUNDO EN MOVIMIENTO · INFORMACIÓN EN DIRECTO',headline:'Entiende lo que<br><span>se mueve.</span>',subhead:'Un centro de señales en directo para noticias, temas emergentes y las preguntas detrás de los titulares. Pregunta. Sigue la historia.',localtime:'HORA LOCAL · MADRID',lastupdate:'ÚLTIMA ACTUALIZACIÓN',world:'Mundo',tech:'Tecnología',business:'Economía',science:'Ciencia',culture:'Cultura',sports:'Deportes',latest:'Últimas señales','24h':'Últimas 24 h','7d':'7 días','1h':'Última hora',loading:'Conectando con las noticias en directo…',asktitle:'Pregunta a Pulse',askdesc:'CHAT DE INVESTIGACIÓN IA · POLLINATIONS',welcome:'Soy Pulse. Pídeme que explique una noticia, compare perspectivas, aporte contexto o prepare un resumen. Diferenciaré los enlaces de fuentes de mi análisis generado por IA.',q1:'Noticias principales',q2:'¿Qué es tendencia?',q3:'IA y tecnología',q4:'Qué conviene seguir',placeholder:'Pregunta sobre noticias, tendencias, mercados, personas o ideas…',briefing:'Tu resumen en directo',briefwelcome:'El resumen se generará a partir de los últimos titulares. Elige un tema o pide a Pulse que conecte los puntos.',makebrief:'✦ Generar resumen',momentum:'Radar de temas',signals:'SEÑALES',radarnote:'Los temas se extraen de los resultados de noticias actuales. Es una señal, no un ranking medido de redes sociales.',explore:'Explora las señales',externalnote:'Los destinos externos de tendencias se abren en otra pestaña.',disclaimer:'Los resúmenes de IA pueden contener errores. Consulta las fuentes.',empty:'No hay noticias para este filtro. Prueba otro tema o periodo.',error:'No se han podido cargar las noticias. Comprueba la conexión e inténtalo de nuevo.',source:'FUENTE: BASE GLOBAL DE NOTICIAS GDELT · BÚSQUEDA EN DIRECTO',thinking:'Pulse está investigando…',failed:'El servicio de IA no ha respondido. Comprueba el Worker de Cloudflare e inténtalo de nuevo.',briefprompt:'Prepara un resumen conciso de noticias en directo a partir de estos titulares. Agrupa los acontecimientos principales, explica por qué importan, señala qué no está confirmado e incluye los números de las noticias como referencias. No inventes datos ni afirmes que son rankings de tendencias sociales. Usa títulos claros y viñetas breves.',system:'Eres Pulse, un asistente de investigación de noticias en tiempo real, conciso y riguroso. Sé transparente sobre tus limitaciones. Recibirás titulares y metadatos actuales de un feed de noticias en directo cuando se proporcionen. Basa las afirmaciones sobre actualidad en esos titulares; si el usuario pregunta por algo que no aparece, indica claramente que no puedes verificarlo. Nunca inventes fechas, cifras, citas, fuentes ni URL. Si no hay feed, di que no puedes verificar la actualidad. Separa hechos confirmados, contexto y análisis. Incluye enlaces markdown a los artículos proporcionados cuando sea pertinente. Responde en el idioma del usuario. Usa formato claro y conciso.'}
-};
-let lang='en',topic='world',windowKey='24h',articles=[],history=[],busy=false,themeDark=false,newsCountry='',newsLang='',newsSearch='';
-const NEWS_CACHE_TTL=5*60*1000, NEWS_MIN_GAP=12000;
-let lastNewsRequestAt=0, newsAbortController=null, newsRequestId=0;
-const newsMemoryCache=new Map();
-function newsCacheKey(params){return 'pulse_news_v2_'+params.toString();}
-function readNewsCache(key){try{const raw=localStorage.getItem(key);if(raw){const item=JSON.parse(raw);if(item&&item.data&&Date.now()-item.savedAt<NEWS_CACHE_TTL)return item;}}catch{}return newsMemoryCache.get(key)||null;}
-function saveNewsCache(key,data){const item={savedAt:Date.now(),data};newsMemoryCache.set(key,item);try{localStorage.setItem(key,JSON.stringify(item));}catch{}}
-function readLastGoodNews(){try{const raw=localStorage.getItem('pulse_news_v2_last_good');if(raw){const item=JSON.parse(raw);if(item&&item.data)return item;}}catch{}return null;}
-function saveLastGoodNews(data){const item={savedAt:Date.now(),data};try{localStorage.setItem('pulse_news_v2_last_good',JSON.stringify(item));}catch{}}
-const $=id=>document.getElementById(id), tr=k=>LANGS[lang][k]||k;
-function setLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i]').forEach(el=>{const k=el.dataset.i;if(LANGS[lang][k]!==undefined)el.innerHTML=LANGS[lang][k]});$('question').placeholder=tr('placeholder');$('langBtn').textContent=lang==='en'?'ES':'EN';$('feedStatus').textContent=tr('source');$('feedLabel').textContent=topic.toUpperCase()+' · '+windowKey.toUpperCase();$('countryLabel').textContent=lang==='es'?'PAÍS':'COUNTRY';$('newsLangLabel').textContent=lang==='es'?'IDIOMA DE NOTICIAS':'NEWS LANGUAGE';$('searchBtn').textContent=lang==='es'?'BUSCAR ↗':'SEARCH ↗';$('clearSearch').textContent=lang==='es'?'BORRAR':'CLEAR';$('newsSearch').placeholder=lang==='es'?'Buscar noticias…':'Search news…';$('countryFilter').value=newsCountry;$('newsLangFilter').value=newsLang;}
-function clock(){const d=new Date();$('clock').textContent=d.toLocaleTimeString(lang==='es'?'es-ES':'en-GB',{hour12:false});}
-setInterval(clock,1000);clock();
-const topicQueries={world:'world OR economy OR politics OR technology OR science OR climate',technology:'technology OR artificial intelligence OR cybersecurity OR software',business:'business OR economy OR markets OR companies OR finance',science:'science OR research OR space OR medicine OR discovery',culture:'culture OR entertainment OR movies OR music OR art',sports:'sports OR football OR basketball OR tennis OR Olympics'};
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function age(ts){const d=Date.now()-new Date(ts).getTime();if(!Number.isFinite(d))return '';const m=Math.max(0,Math.floor(d/60000));return m<60?m+'m':m<1440?Math.floor(m/60)+'h':Math.floor(m/1440)+'d';}
-function timeSpan(){return windowKey==='1h'?'1h':windowKey==='7d'?'7d':'24h';}
-async function loadFeed(options={}){
-  const requestId=++newsRequestId;
-  const params=new URLSearchParams({topic,timespan:timeSpan(),limit:'20'});
-  if(newsCountry)params.set('country',newsCountry);
-  if(newsLang)params.set('lang',newsLang);
-  if(newsSearch){
-    const topicQuery=topicQueries[topic]||topicQueries.world;
-    params.set('q',`(${newsSearch}) AND (${topicQuery})`);
-  }
-  const key=newsCacheKey(params);
-  const cached=readNewsCache(key);
-
-  // Reuse a fresh exact-match result instead of repeatedly hitting GDELT.
-  if(cached && !options.force){
-    articles=cached.data.articles||[];
-    renderFeed();renderTrends();
-    setFeedUpdated(cached.data.fetchedAt||cached.savedAt,'CACHE');
-    $('feedStatus').textContent='NEWS WORKER · GDELT · LOCAL CACHE';
-    return;
-  }
-
-  // Never send rapid repeated requests to the upstream news provider.
-  const wait=Math.max(0,NEWS_MIN_GAP-(Date.now()-lastNewsRequestAt));
-  if(wait && !options.force){
-    if(cached){
-      articles=cached.data.articles||[];
-      renderFeed();renderTrends();
-      setFeedUpdated(cached.data.fetchedAt||cached.savedAt,'CACHE');
-      $('feedStatus').textContent='NEWS WORKER · USING CACHED HEADLINES';
-      return;
-    }
-    await new Promise(resolve=>setTimeout(resolve,wait));
-    if(requestId!==newsRequestId)return;
-  }
-
-  if(newsAbortController)newsAbortController.abort();
-  newsAbortController=new AbortController();
-  $('stories').innerHTML='<div class="empty">'+tr('loading')+'</div>';
-  $('feedRefresh').disabled=true;
-  lastNewsRequestAt=Date.now();
-
-  try{
-    const res=await fetch(`${NEWS_URL}?${params.toString()}`,{
-      method:'GET',mode:'cors',headers:{'Accept':'application/json'},
-      cache:'default',signal:newsAbortController.signal
-    });
-    const data=await res.json().catch(()=>({}));
-    if(requestId!==newsRequestId)return;
-    if(!res.ok){
-      const err=new Error(data?.error?.message||'HTTP '+res.status);
-      err.status=res.status;
-      throw err;
-    }
-    if(!Array.isArray(data.articles))throw new Error('The news endpoint returned an unexpected response.');
-    articles=data.articles.filter(a=>a.title&&a.url).slice(0,50);
-    saveNewsCache(key,data);saveLastGoodNews(data);
-    renderFeed();renderTrends();
-    setFeedUpdated(data.fetchedAt||Date.now(),res.headers.get('X-News-Cache')==='HIT'?'EDGE CACHE':'LIVE');
-    $('feedStatus').textContent=(lang==='es'?'WORKER DE NOTICIAS · GDELT':'NEWS WORKER · GDELT')+' · '+articles.length+' ARTICLES';
-    $('feedLabel').textContent=topic.toUpperCase()+' · '+windowKey.toUpperCase()+(newsCountry?' · '+newsCountry:'')+(newsLang?' · '+newsLang.toUpperCase():'');
-  }catch(e){
-    if(e.name==='AbortError')return;
-    // On GDELT rate limits/network errors, preserve the last successful headlines.
-    const fallback=cached||readLastGoodNews();
-    if(fallback && Array.isArray(fallback.data.articles) && fallback.data.articles.length){
-      articles=fallback.data.articles.filter(a=>a.title&&a.url);
-      renderFeed();renderTrends();
-      setFeedUpdated(fallback.data.fetchedAt||fallback.savedAt,'STALE CACHE');
-      $('feedStatus').textContent=(lang==='es'?'GDELT LIMITADO · MOSTRANDO ÚLTIMAS NOTICIAS GUARDADAS':'GDELT RATE-LIMITED · SHOWING LAST SAVED HEADLINES');
-      $('stories').insertAdjacentHTML('afterbegin','<div class="cache-note">'+(lang==='es'?'GDELT ha limitado temporalmente las solicitudes. Mostrando titulares guardados; vuelve a intentar en un momento.':'GDELT temporarily limited requests. Showing saved headlines; try again shortly.')+'</div>');
-    }else{
-      $('stories').innerHTML='<div class="empty">'+tr('error')+'<br><small>'+esc(e.message)+'</small></div>';
-      $('feedStatus').textContent='PULSE NEWS WORKER · '+(e.status===429||e.status===503?'RATE LIMITED':'CONNECTION ERROR');
-    }
-  }finally{
-    if(requestId===newsRequestId)$('feedRefresh').disabled=false;
-  }
+const API='https://news.paniaguai.workers.dev';
+const $=id=>document.getElementById(id);
+const state={topic:'world',articles:[],history:[],busy:false,voice:true,cache:new Map(),request:0,lastSpoken:''};
+const TOPICS={world:'world',technology:'technology',business:'business',science:'science',culture:'culture',sports:'sports'};
+const topicNames={world:'Mundo',technology:'Tecnología',business:'Economía',science:'Ciencia',culture:'Cultura',sports:'Deportes'};
+const countryNames={ES:'España',US:'Estados Unidos',GB:'Reino Unido',MX:'México',AR:'Argentina',CO:'Colombia',CL:'Chile',FR:'Francia',DE:'Alemania',IT:'Italia',BR:'Brasil',IN:'India',JP:'Japón'};
+const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cleanURL=u=>/^https?:\/\//i.test(u||'')?u:'#';
+const getFilters=()=>({topic:state.topic,country:$('country').value,timespan:$('period').value,lang:$('language').value,limit:$('limit').value,q:$('search').value.trim()});
+function setAvatarStatus(t){$('avatarStatus').textContent=t}
+function setSpeaking(on){$('avatarCard').classList.toggle('speaking',on);if(on)setAvatarStatus('PULSE está hablando…');else if(!$('avatarStatus').dataset.manual)setAvatarStatus('Estoy aquí. Te contaré en voz alta las respuestas del chat.')}
+function stopSpeech(){if('speechSynthesis'in window)window.speechSynthesis.cancel();setSpeaking(false)}
+function speak(text){
+  state.lastSpoken=text;
+  if(!state.voice||!('speechSynthesis'in window))return;
+  stopSpeech();
+  const utterance=new SpeechSynthesisUtterance(text.replace(/https?:\/\/\S+/g,''));
+  utterance.lang=$('language').value==='en'?'en-US':'es-ES';
+  utterance.rate=1;utterance.pitch=1.04;
+  const voices=speechSynthesis.getVoices();
+  const voice=voices.find(v=>v.lang.toLowerCase()===utterance.lang.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(utterance.lang.slice(0,2)));
+  if(voice)utterance.voice=voice;
+  utterance.onstart=()=>setSpeaking(true);utterance.onend=()=>setSpeaking(false);utterance.onerror=()=>setSpeaking(false);
+  speechSynthesis.speak(utterance);
 }
-function setFeedUpdated(value,source){
-  $('updated').textContent=new Date(value||Date.now()).toLocaleTimeString(lang==='es'?'es-ES':'en-GB',{hour:'2-digit',minute:'2-digit',hour12:false});
-  $('feedLabel').textContent=topic.toUpperCase()+' · '+windowKey.toUpperCase()+(newsCountry?' · '+newsCountry:'')+(newsLang?' · '+newsLang.toUpperCase():'');
+function addMessage(text,role,autoSpeak=false){
+  const el=document.createElement('div');el.className='chat-msg '+role;
+  if(role==='ai'){const label=document.createElement('div');label.className='msglabel';label.textContent='PULSE · PULSE';el.appendChild(label)}
+  const body=document.createElement('div');body.textContent=text;el.appendChild(body);
+  $('chatlog').appendChild(el);el.scrollIntoView({behavior:'smooth',block:'nearest'});
+  if(autoSpeak&&role==='ai')speak(text);
+  return el;
 }
-function renderFeed(){
-  if(!articles.length){$('stories').innerHTML='<div class="empty">'+tr('empty')+'</div>';return;}
-  $('stories').innerHTML=articles.map((a,i)=>{
-    const source=a.source||(()=>{try{return new URL(a.url).hostname.replace(/^www\./,'')}catch{return 'Source'}})();
-    const date=a.published?new Date(a.published):null;
-    const when=date&&!isNaN(date)?age(date):'';
-    const desc=a.country||'';
-    return `<article class="story"><div class="storyindex"><b>${String(i+1).padStart(2,'0')}</b>${esc(when)}</div><div><h3>${esc(a.title)}</h3><p>${esc(desc?('Reported by '+desc+'. '):'')}Open the original report for the full article and context.</p><div class="storyfoot"><span class="tag">${esc(source)}</span><span>${esc(a.language||'')}</span><a href="${esc(a.url)}" target="_blank" rel="noopener">${lang==='es'?'LEER FUENTE':'READ SOURCE'} ↗</a><button class="chip askstory" data-index="${i}">${lang==='es'?'PREGUNTAR A PULSE':'ASK PULSE'}</button></div></div></article>`;
+function showLoading(){const e=document.createElement('div');e.className='empty';e.id='loading';e.textContent='Buscando noticias en directo…';$('chatlog').appendChild(e)}
+function timeAgo(v){if(!v)return '';const d=new Date(v);if(isNaN(d))return '';const m=Math.max(0,Math.floor((Date.now()-d.getTime())/60000));return m<60?`hace ${m} min`:m<1440?`hace ${Math.floor(m/60)} h`:`hace ${Math.floor(m/1440)} d`}
+function feedContext(){return state.articles.slice(0,25).map((a,i)=>`${i+1}. ${a.title}\nFuente: ${a.source||a.domain||'Fuente original'}\nFecha: ${a.published||''}\nURL: ${a.url}`).join('\n\n')}
+function renderArticles(){
+  $('loading')?.remove();
+  document.querySelectorAll('.news-grid').forEach(n=>n.remove());
+  if(!state.articles.length){const e=document.createElement('div');e.className='empty';e.textContent='No hay noticias para estos filtros. Prueba otro periodo, país o tema.';$('chatlog').appendChild(e);$('feedCount').textContent='0 noticias';return}
+  const grid=document.createElement('div');grid.className='news-grid';
+  grid.innerHTML=state.articles.map((a,i)=>{
+    const source=a.source||a.domain||(()=>{try{return new URL(a.url).hostname.replace(/^www\./,'')}catch{return 'Fuente'}})();
+    return `<article class="news-card"><div class="num">${String(i+1).padStart(2,'0')} · ${escapeHTML(timeAgo(a.published))}</div><h3>${escapeHTML(a.title)}</h3><div class="news-foot"><span class="source">${escapeHTML(source)}</span><span>${escapeHTML(a.country||'')}</span></div><div class="news-actions"><a class="smallbtn" href="${escapeHTML(cleanURL(a.url))}" target="_blank" rel="noopener">Leer fuente ↗</a><button type="button" data-explain="${i}">Preguntar a PULSE</button></div></article>`;
   }).join('');
-  document.querySelectorAll('.askstory').forEach(b=>b.onclick=()=>ask('Explain this news story, add verified context and tell me what to watch next: '+articles[+b.dataset.index].title+' Source: '+articles[+b.dataset.index].url));
+  $('chatlog').appendChild(grid);
+  grid.addEventListener('click',e=>{const b=e.target.closest('[data-explain]');if(!b)return;const a=state.articles[Number(b.dataset.explain)];ask('Explícame esta noticia, aporta contexto y dime qué conviene seguir: '+a.title+'\nFuente: '+a.url)});
+  $('feedCount').textContent=state.articles.length+' noticias';
 }
-function renderTrends(){
-  const counts=new Map();
-  articles.forEach(a=>{
-    const title=(a.title||'').toLowerCase();
-    ['artificial intelligence','AI','Trump','China','Ukraine','Israel','climate','Google','OpenAI','Microsoft','election','energy','NASA','Bitcoin','Europe','Apple'].forEach(w=>{if(title.includes(w.toLowerCase()))counts.set(w,(counts.get(w)||0)+1)});
-  });
-  const list=[...counts].sort((a,b)=>b[1]-a[1]).slice(0,6);
-  $('trends').innerHTML=(list.length?list:[['Artificial intelligence',0],['Global economy',0],['Climate & energy',0]]).map(([name,n],i)=>`<div class="trend"><span class="rank">${String(i+1).padStart(2,'0')}</span><b>${esc(name)}</b><em>${n?`${n} ${lang==='es'?'MENCIONES':'HITS'}`:'WATCH'}</em><button title="Ask Pulse" data-trend="${esc(name)}">↗</button></div>`).join('');
-  $('trends').querySelectorAll('[data-trend]').forEach(b=>b.onclick=()=>ask(`What is happening with ${b.dataset.trend}? Use the latest headlines available and distinguish facts from analysis.`));
-}
-function feedContext(){return articles.slice(0,18).map((a,i)=>`${i+1}. ${a.title}\nSource: ${a.source||''}\nDate: ${a.published||''}\nURL: ${a.url}`).join('\n\n');}
-function addBubble(text,who){const el=document.createElement('div');el.className='bubble '+who;el.textContent=text;$('chatlog').appendChild(el);$('chatlog').scrollTop=$('chatlog').scrollHeight;return el;}
-function extractAnswer(data){
- let v=data?.choices?.[0]?.message?.content??data?.choices?.[0]?.text??data?.output_text??'';
- if(Array.isArray(v))v=v.map(x=>typeof x==='string'?x:(x?.text||'')).join('');
- if(v&&typeof v==='object')v=v.text||v.content||JSON.stringify(v);
- return String(v||'').trim();
-}
-async function pollinations(messages){
- const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),55000);
- try{
-  let response,raw='';
-  for(const model of ['openai/gpt-5.4-nano','openai']){
-   response=await fetch(WORKER_URL,{method:'POST',mode:'cors',headers:{'Content-Type':'application/json','Accept':'application/json'},signal:ctl.signal,body:JSON.stringify({model,messages,stream:false})});
-   raw=await response.text();
-   if((response.status===400||response.status===404)&&model!=='openai')continue;
-   break;
+async function loadNews(force=false){
+  const id=++state.request, f=getFilters(),params=new URLSearchParams({topic:f.topic,timespan:f.timespan,limit:f.limit});
+  if(f.country)params.set('country',f.country);if(f.lang)params.set('lang',f.lang);if(f.q)params.set('q',f.q);
+  const key=params.toString(),cached=state.cache.get(key);
+  if(cached&&!force&&Date.now()-cached.at<120000){state.articles=cached.articles;renderArticles();$('updated').textContent='En caché · '+new Date(cached.at).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});return}
+  $('loading')?.remove();showLoading();$('status').innerHTML='Conectando con el Worker de noticias…';
+  try{
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),22000);
+    let response,data;
+    try{response=await fetch(API+'/news?'+params.toString(),{method:'GET',mode:'cors',headers:{Accept:'application/json'},signal:controller.signal,cache:'no-store'});data=await response.json()}finally{clearTimeout(timer)}
+    if(id!==state.request)return;
+    if(!response.ok)throw new Error(data?.error?.message||'HTTP '+response.status);
+    if(!Array.isArray(data.articles))throw new Error('El Worker no ha devuelto una lista de noticias.');
+    state.articles=data.articles.filter(a=>a&&a.title&&a.url).slice(0,Number(f.limit));
+    state.cache.set(key,{at:Date.now(),articles:state.articles});
+    renderArticles();
+    const when=data.fetchedAt?new Date(data.fetchedAt):new Date();
+    $('updated').textContent='Actualizado '+when.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+    $('feedSubtitle').textContent=`${topicNames[f.topic]} · ${f.country?countryNames[f.country]:'Todo el mundo'} · ${f.timespan==='1h'?'Última hora':f.timespan==='7d'?'7 días':'24 horas'}`;
+    $('status').innerHTML='Fuente: Worker de noticias · GDELT<br>Asistente: Pollinations AI vía Cloudflare Worker';
+  }catch(err){
+    if(id!==state.request)return;
+    $('loading')?.remove();
+    const e=document.createElement('div');e.className='empty';e.textContent='No se ha podido conectar con las noticias. '+err.message+' Puedes volver a intentarlo con Actualizar.';$('chatlog').appendChild(e);
+    $('updated').textContent='Sin conexión';$('status').textContent='Comprueba la conexión del Worker y vuelve a intentarlo.';
   }
-  let data={};try{data=raw?JSON.parse(raw):{}}catch{throw new Error('Non-JSON response (HTTP '+response.status+'): '+raw.slice(0,220))}
-  if(!response.ok)throw new Error(data?.error?.message||data?.message||'HTTP '+response.status);
-  const answer=extractAnswer(data);if(!answer)throw new Error('The model returned an empty answer.');
-  return answer;
- }finally{clearTimeout(timer);}
+}
+function selectTopic(topic){state.topic=topic;document.querySelectorAll('.topic').forEach(b=>b.classList.toggle('active',b.dataset.topic===topic));}
+async function callAI(messages){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),55000);
+  try{
+    let response,raw='';
+    for(const model of ['openai/gpt-5.4-nano','openai']){
+      response=await fetch(API+'/',{method:'POST',mode:'cors',headers:{'Content-Type':'application/json','Accept':'application/json'},signal:controller.signal,body:JSON.stringify({model,messages,stream:false})});
+      raw=await response.text();
+      if((response.status===400||response.status===404)&&model!=='openai')continue;
+      break;
+    }
+    let data;try{data=JSON.parse(raw)}catch{throw new Error('Respuesta no válida del servicio de IA.')}
+    if(!response.ok)throw new Error(data?.error?.message||data?.message||'HTTP '+response.status);
+    let answer=data?.choices?.[0]?.message?.content??data?.choices?.[0]?.text??data?.output_text??'';
+    if(Array.isArray(answer))answer=answer.map(x=>typeof x==='string'?x:x?.text||'').join('');
+    if(typeof answer!=='string')answer=answer?.text||answer?.content||'';
+    if(!answer.trim())throw new Error('La IA ha devuelto una respuesta vacía.');
+    return answer.trim();
+  }finally{clearTimeout(timer)}
 }
 async function ask(question){
- if(busy)return;
- busy=true;addBubble(question,'user');
- const wait=addBubble(tr('thinking'),'ai');
- const context=feedContext();
- const sys=tr('system')+'\n\nCURRENT LOCAL DATE: '+new Date().toISOString()+'\nSELECTED FEED: '+topic+'\nLIVE HEADLINES:\n'+(context||'No live headlines are available in this session.')+'\n\nUse these headlines as the current evidence base. Mention source links when relevant. Do not claim the feed proves a topic is trending on social media.';
- const msgs=[{role:'system',content:sys},...history.slice(-8),{role:'user',content:question}];
- try{
-  const answer=await pollinations(msgs);wait.remove();addBubble(answer,'ai');
-  history.push({role:'user',content:question},{role:'assistant',content:answer});
-  if(history.length>16)history=history.slice(-12);
- }catch(e){wait.remove();addBubble(tr('failed')+' '+e.message,'ai');}
- finally{busy=false;}
+  if(state.busy||!question.trim())return;
+  state.busy=true;$('send').disabled=true;stopSpeech();
+  addMessage(question,'user');
+  const wait=addMessage('PULSE está consultando las noticias…','ai');
+  const system=`Eres PULSE, la voz y asistente informativa de PULSE. Responde en español salvo que el usuario escriba en inglés. Sé clara, natural, breve y rigurosa. Usa las noticias actuales que se incluyen abajo como base factual. Distingue hechos, contexto e interpretación. No inventes datos, fechas, citas ni fuentes. Cuando sea útil, cita los enlaces originales. Si los titulares no bastan para verificar algo, dilo con claridad. No afirmes que una noticia es tendencia social solo porque aparezca en el feed.\n\nFECHA LOCAL: ${new Date().toLocaleString('es-ES')}\nTEMA: ${state.topic}\nNOTICIAS DISPONIBLES:\n${feedContext()||'No hay noticias cargadas.'}`;
+  try{
+    const answer=await callAI([{role:'system',content:system},...state.history.slice(-8),{role:'user',content:question}]);
+    wait.remove();addMessage(answer,'ai',true);
+    state.history.push({role:'user',content:question},{role:'assistant',content:answer});
+    if(state.history.length>16)state.history=state.history.slice(-12);
+  }catch(err){wait.remove();addMessage('No he podido completar la respuesta. '+err.message,'ai',true)}
+  finally{state.busy=false;$('send').disabled=false}
 }
+$('topics').addEventListener('click',e=>{const b=e.target.closest('[data-topic]');if(!b)return;selectTopic(b.dataset.topic);loadNews()});
+$('apply').onclick=()=>loadNews(true);
+$('reset').onclick=()=>{$('country').value='';$('period').value='24h';$('language').value='es';$('limit').value='20';$('search').value='';selectTopic('world');loadNews(true)};
+$('refresh').onclick=()=>loadNews(true);
 $('chatForm').addEventListener('submit',e=>{e.preventDefault();const q=$('question').value.trim();if(!q)return;$('question').value='';ask(q)});
-document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>ask(b.dataset.prompt));
-$('briefBtn').onclick=async()=>{
- if(!articles.length){$('briefText').textContent=tr('error');return}
- $('briefText').textContent=tr('thinking');$('briefTime').textContent='PULSE AI · '+new Date().toLocaleTimeString();
- try{
-  const result=await pollinations([{role:'system',content:tr('system')+'\n\nLIVE HEADLINES:\n'+feedContext()},{role:'user',content:tr('briefprompt')}]);
-  $('briefText').textContent=result;
- }catch(e){$('briefText').textContent=tr('failed')+' '+e.message}
-};
-document.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>{topic=b.dataset.topic;document.querySelectorAll('[data-topic]').forEach(x=>x.classList.toggle('active',x===b));setLang();loadFeed()});
-document.querySelectorAll('[data-window]').forEach(b=>b.onclick=()=>{windowKey=b.dataset.window;document.querySelectorAll('[data-window]').forEach(x=>x.classList.toggle('active',x===b));loadFeed()});
-$('countryFilter').addEventListener('change',e=>{if(newsCountry===e.target.value)return;newsCountry=e.target.value;loadFeed()});
-$('newsLangFilter').addEventListener('change',e=>{if(newsLang===e.target.value)return;newsLang=e.target.value;loadFeed()});
-$('searchForm').addEventListener('submit',e=>{e.preventDefault();newsSearch=$('newsSearch').value.trim();loadFeed()});
-$('clearSearch').addEventListener('click',()=>{$('newsSearch').value='';newsSearch='';loadFeed()});
-$('refreshBtn').onclick=$('feedRefresh').onclick=()=>loadFeed({force:true});
-$('langBtn').onclick=()=>{lang=lang==='en'?'es':'en';setLang();renderFeed();renderTrends();};
-$('themeBtn').onclick=()=>{themeDark=!themeDark;document.body.style.filter=themeDark?'invert(.88) hue-rotate(180deg)':'none';document.querySelectorAll('img').forEach(x=>x.style.filter=themeDark?'invert(1)':'none')};
-setLang();loadFeed();
+$('question').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('chatForm').requestSubmit()}});
+$('voiceToggle').onclick=()=>{state.voice=!state.voice;$('voiceToggle').textContent=state.voice?'🔊 Voz activa':'🔇 Voz desactivada';$('voiceToggle').setAttribute('aria-pressed',String(state.voice));if(!state.voice)stopSpeech();else setAvatarStatus('La lectura en voz alta está activada.')};
+$('stopVoice').onclick=stopSpeech;
+$('replayVoice').onclick=()=>{if(state.lastSpoken)speak(state.lastSpoken)};
+if('speechSynthesis'in window)speechSynthesis.onvoiceschanged=()=>{};
+selectTopic('world');loadNews();
 })();
 </script>
 </body>
