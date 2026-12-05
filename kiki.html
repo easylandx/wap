@@ -148,12 +148,12 @@ footer a{color:var(--vio)}
 <footer>
   <span>© EasyLandX · Kiki</span>
   <a href="https://www.instagram.com/kiki.gatonoticias" target="_blank" rel="noopener">Instagram @kiki.gatonoticias</a>
-  <span>Noticias: BBC · DW · El País · The Guardian · NPR · Contrasta siempre en la fuente original</span>
+  <span>Noticias: BBC · DW · El País · France 24 · Euronews · CNN · The Guardian · NPR · Contrasta siempre en la fuente original</span>
 </footer>
 
 <script>
 "use strict";
-const API="https://news.paniaguai.workers.dev"; // Worker Cloudflare: RSS bilingüe + Wikipedia + Pollinations AI
+const API="https://news.paniaguai.workers.dev"; // Worker Cloudflare: RSS/Atom bilingüe + filtros + Wikipedia + Pollinations AI
 const MODELS=["openai/gpt-5.4-nano","openai"];
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{return localStorage.getItem("kiki-"+k)??d}catch{return d}},set(k,v){try{localStorage.setItem("kiki-"+k,v)}catch{}}};
@@ -169,7 +169,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function req(url,opt={},ms=15000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
   try{const r=await fetch(url,{...opt,signal:c.signal}),j=await r.json().catch(()=>null);if(!r.ok||!j)throw new Error("HTTP "+r.status);return j}finally{clearTimeout(t)}}
 
-/* ── noticias: exclusivamente Google News RSS a través del Worker ── */
+/* ── noticias: RSS y Atom a través del Worker de Kiki ── */
 const mem=new Map();
 function when(v,lang="es"){
   if(!v)return "";
@@ -287,7 +287,7 @@ function cards(items,lang="es"){
   return items.map((a,i)=>`<article class="news"><b>${i+1}</b><div><a href="${esc(safe(a.url))}" target="_blank" rel="noopener">${esc(a.title)}</a><small>${esc(a.src)} · ${esc(when(a.date,lang))}</small><button type="button" class="mini" data-read="${i}">${readLabel}</button><button type="button" class="mini" data-more="${i}">${explainLabel}</button></div>${/^https:/.test(a.image||"")?`<img src="${esc(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</article>`).join("")
 }
 function showNews(el,title,items,note){
-  const lang=$("nlang").value||"es",top=items.slice(0,8);lastItems=top;
+  const lang=$("nlang").value||"es",top=items.slice(0,25);lastItems=top;
   const heading=lang==="en"&&title==="Tu resumen del día"?"Your daily briefing":title;
   el.innerHTML=`<h3>${esc(heading)}</h3>${note?`<p>${esc(note)}</p>`:""}${cards(top,lang)}`;
   el.onclick=e=>{const b=e.target.closest("button");if(!b)return;
@@ -371,13 +371,13 @@ async function briefing(){
 /* ── controles ── */
 function options(box,data,get,set){
   $(box).innerHTML=Object.entries(data).map(([k,v])=>`<button type="button" class="opt" data-k="${k}" aria-pressed="${k===get}">${Array.isArray(v)?v[0]:v}</button>`).join("");
-  $(box).onclick=e=>{const b=e.target.closest("button");if(!b||busy)return;[...$(box).children].forEach(x=>x.setAttribute("aria-pressed",x===b));set(b.dataset.k);feed()};
+  $(box).onclick=e=>{const b=e.target.closest("button");if(!b)return;[...$(box).children].forEach(x=>x.setAttribute("aria-pressed",x===b));set(b.dataset.k);feed()};
 }
 options("topics",TOPICS,topic,k=>{topic=k;store.set("topic",k)});
 options("times",TIMES,span,k=>{span=k;store.set("span",k)});
 for(const id of["country","nlang","city"]){const v=store.get(id,null);if(v!==null)$(id).value=v}
-$("country").onchange=e=>{store.set(e.target.id,e.target.value);if(!busy)feed()};
-$("nlang").onchange=e=>{store.set("nlang",e.target.value);history=[];lastItems=[];if(!busy)feed()};
+$("country").onchange=e=>{store.set(e.target.id,e.target.value);feed()};
+$("nlang").onchange=e=>{store.set("nlang",e.target.value);history=[];lastItems=[];mem.clear();feed()};
 $("city").onchange=()=>store.set("city",$("city").value);
 function weatherClick(){if(busy)return;setBusy(true);hush();feedRun++;showWeather(wait(),$("city").value).finally(()=>setBusy(false))}
 $("wbtn").onclick=weatherClick;$("city").onkeydown=e=>{if(e.key==="Enter")weatherClick()};

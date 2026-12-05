@@ -187,10 +187,10 @@ async function news(q=""){
   const p={topic,timespan:span,limit:"20",lang:$("nlang").value};
   if($("country").value)p.country=$("country").value;if(q)p.q=q;
   const key=new URLSearchParams(p).toString(),hit=mem.get(key);
-  if(hit&&Date.now()-hit.at<3e5)return{items:hit.items};
-  let raw,detail="";
+  if(hit&&Date.now()-hit.at<3e5)return{items:hit.items,note:hit.note};
+  let raw,detail="",note="";
   for(let i=0;i<2&&!raw;i++){
-    try{const j=await req(API+"/news?"+key);if(!Array.isArray(j.articles))throw new Error("el Worker no devolvió articles");raw=j.articles}
+    try{const j=await req(API+"/news?"+key);if(!Array.isArray(j.articles))throw new Error("el Worker no devolvió articles");raw=j.articles;note=j.note||""}
     catch(e){detail="Worker: "+(e.name==="AbortError"?"tiempo agotado":e.message);if(i<1)await sleep(600)}
   }
   if(!raw||!raw.length){
@@ -200,8 +200,8 @@ async function news(q=""){
     const er=new Error("La señal tarda en llegar. Vuelve a probar en unos segundos.");er.detail=detail;throw er;
   }
   const items=clean(raw);
-  if(items.length){mem.set(key,{at:Date.now(),items});store.set("n:"+key,JSON.stringify(items))}
-  return{items};
+  if(items.length){mem.set(key,{at:Date.now(),items,note});store.set("n:"+key,JSON.stringify(items))}
+  return{items,note};
 }
 
 /* ── el tiempo (Open-Meteo) ── */
@@ -279,7 +279,7 @@ async function feed(q=$("sq").value.trim()){
   try{
     const r=await news(q);if(my!==feedRun){el.remove();return}
     if(!r.items.length)return fail(el,"Prueba con un periodo más amplio o con Todo el mundo.");
-    showNews(el,title,r.items,r.saved?"Te muestro los últimos titulares guardados.":"");talkIdle();
+    showNews(el,title,r.items,r.saved?"Te muestro los últimos titulares guardados.":r.note||"");talkIdle();
   }catch(e){if(my!==feedRun){el.remove();return}fail(el,e.message,e.detail)}
 }
 const talkIdle=()=>{if(!mouthT)$("state").textContent="Lista para contarte la actualidad"};
