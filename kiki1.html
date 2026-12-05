@@ -177,29 +177,35 @@ const safe=u=>/^https?:\/\//i.test(u||"")?u:"#";
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function req(url,opt={},ms=15000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
-  try{const r=await fetch(url,{...opt,signal:c.signal}),j=await r.json().catch(()=>null);if(!r.ok||!j)throw new Error("HTTP "+r.status);return j}finally{clearTimeout(t)}}
+  try{const r=await fetch(url,{...opt,signal:c.signal}),j=await r.json().catch(()=>null);if(!r.ok||!j)throw new Error(j?.error?.message||"HTTP "+r.status);return j}finally{clearTimeout(t)}}
 
 /* ── noticias: caché → Worker (Google News RSS) → última copia guardada ── */
-const mem=new Map();
+const mem=new Map();let workerOff=0;
 function when(v){const d=new Date(v||"");if(isNaN(d))return"";const m=Math.max(0,Math.round((Date.now()-d)/6e4));return m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:`hace ${Math.round(m/1440)} días`}
 function clean(list){const seen=new Set();return list.filter(a=>{if(!a||!a.title||!a.url)return false;const k=norm(a.title).slice(0,60);if(seen.has(k))return false;seen.add(k);return true}).map(a=>({title:a.title.trim(),url:a.url,src:a.source||"noticias",date:a.published,image:a.image}))}
 const GN={world:"WORLD",technology:"TECHNOLOGY",business:"BUSINESS",science:"SCIENCE",culture:"ENTERTAINMENT",sports:"SPORTS"};
 const iso=v=>{const d=new Date(v||"");return isNaN(d)?"":d.toISOString()};
-/* plan B: Google News RSS leído desde el navegador a través de un proxy público */
+/* plan B: el navegador lee Google News (y Bing News) a través de proxies públicos */
+const BQ={es:{world:"últimas noticias mundo",technology:"tecnología",business:"economía",science:"ciencia",culture:"cultura",sports:"deportes"},en:{world:"world news",technology:"technology",business:"business",science:"science",culture:"entertainment",sports:"sports"}};
 async function gnews(p){
   const en=p.lang==="en",gl=p.country||(en?"US":"ES"),hl=en?`en-${gl}`:`es-${gl==="ES"?"419":gl}`,qs=`hl=${hl}&gl=${gl}&ceid=${gl}:${p.lang}`;
   const rss=p.q?`https://news.google.com/rss/search?q=${encodeURIComponent(p.q+" when:"+(p.timespan==="1h"?"1h":p.timespan==="7d"?"7d":"1d"))}&${qs}`:`https://news.google.com/rss/headlines/section/topic/${GN[p.topic]||"WORLD"}?${qs}`;
+  const bing=`https://www.bing.com/news/search?q=${encodeURIComponent(p.q||BQ[p.lang][p.topic])}&format=rss&setlang=${p.lang}&cc=${gl}&qft=${encodeURIComponent('interval="'+(p.timespan==="1h"?4:p.timespan==="7d"?8:7)+'"')}`;
   const split=t=>{const i=t.lastIndexOf(" - ");return i>15?[t.slice(0,i).trim(),t.slice(i+3).trim()]:[t,""]};
-  try{
-    const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
-    let xml;try{const r=await fetch("https://api.allorigins.win/raw?url="+encodeURIComponent(rss),{signal:c.signal});if(!r.ok)throw new Error("proxy "+r.status);xml=await r.text()}finally{clearTimeout(t)}
-    const d=new DOMParser().parseFromString(xml,"text/xml");
-    const out=[...d.querySelectorAll("item")].map(it=>{const [title,src]=split(it.querySelector("title")?.textContent||"");return{title,url:it.querySelector("link")?.textContent||"",source:it.querySelector("source")?.textContent||src,published:iso(it.querySelector("pubDate")?.textContent)}}).slice(0,20);
-    if(out.length)return out;throw new Error("vacío");
-  }catch{
-    const j=await req("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(rss));
-    return(j.items||[]).map(i=>{const [title,src]=split(i.title||"");return{title,url:i.link,source:src,published:iso(String(i.pubDate||"").replace(" ","T")+"Z")}}).slice(0,20);
-  }
+  const proxy=async u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
+    try{const r=await fetch("https://api.allorigins.win/raw?url="+encodeURIComponent(u),{signal:c.signal});if(!r.ok)throw new Error("proxy "+r.status);return await r.text()}finally{clearTimeout(t)}};
+  const parse=(xml,isBing)=>{const d=new DOMParser().parseFromString(xml,"text/xml");
+    return [...d.querySelectorAll("item")].map(it=>{
+      let title=it.querySelector("title")?.textContent||"",url=it.querySelector("link")?.textContent||"",src=it.querySelector("source")?.textContent||it.getElementsByTagName("News:Source")[0]?.textContent||"";
+      if(!isBing){const [t,s]=split(title);title=t;src=src||s}else{try{url=new URL(url).searchParams.get("url")||url}catch{}}
+      return{title,url,source:src,published:iso(it.querySelector("pubDate")?.textContent)}}).filter(x=>x.title&&/^https?:/i.test(x.url)).slice(0,20)};
+  const tries=[
+    async()=>parse(await proxy(rss)),
+    async()=>{const j=await req("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(rss));return(j.items||[]).map(i=>{const [title,src]=split(i.title||"");return{title,url:i.link,source:src,published:iso(String(i.pubDate||"").replace(" ","T")+"Z")}}).slice(0,20)},
+    async()=>parse(await proxy(bing),true)
+  ];
+  let err;for(const t of tries){try{const o=await t();if(o.length)return o}catch(e){err=e}}
+  throw err||new Error("sin resultados");
 }
 async function news(q=""){
   const p={topic,timespan:span,limit:"20",lang:$("nlang").value};
@@ -207,10 +213,11 @@ async function news(q=""){
   const key=new URLSearchParams(p).toString(),hit=mem.get(key);
   if(hit&&Date.now()-hit.at<3e5)return{items:hit.items};
   let raw,detail="";
-  for(let i=0;i<2&&!raw;i++){
+  for(let i=0;i<2&&!raw&&Date.now()>workerOff;i++){
     try{const j=await req(API+"/news?"+key);if(!Array.isArray(j.articles))throw new Error("el Worker no devolvió articles");raw=j.articles}
     catch(e){detail="Worker: "+(e.name==="AbortError"?"tiempo agotado":e.message);if(i<1)await sleep(600)}
   }
+  if(!raw&&Date.now()>workerOff)workerOff=Date.now()+12e4;
   if(!raw){
     try{raw=await gnews(p)}catch(e){detail+=" · Plan B: "+(e.message||"falló")}
   }
