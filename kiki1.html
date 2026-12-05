@@ -187,10 +187,10 @@ async function news(q=""){
   const p={topic,timespan:span,limit:"20",lang:$("nlang").value};
   if($("country").value)p.country=$("country").value;if(q)p.q=q;
   const key=new URLSearchParams(p).toString(),hit=mem.get(key);
-  if(hit&&Date.now()-hit.at<3e5)return{items:hit.items,note:hit.note};
-  let raw,detail="",note="";
+  if(hit&&Date.now()-hit.at<3e5)return{items:hit.items,note:hit.note,win:hit.win};
+  let raw,detail="",note="",win="";
   for(let i=0;i<2&&!raw;i++){
-    try{const j=await req(API+"/news?"+key);if(!Array.isArray(j.articles))throw new Error("el Worker no devolvió articles");raw=j.articles;note=j.note||""}
+    try{const j=await req(API+"/news?"+key);if(!Array.isArray(j.articles))throw new Error("el Worker no devolvió articles");raw=j.articles;note=j.note||"";win=j.window||""}
     catch(e){detail="Worker: "+(e.name==="AbortError"?"tiempo agotado":e.message);if(i<1)await sleep(600)}
   }
   if(!raw||!raw.length){
@@ -200,8 +200,8 @@ async function news(q=""){
     const er=new Error("La señal tarda en llegar. Vuelve a probar en unos segundos.");er.detail=detail;throw er;
   }
   const items=clean(raw);
-  if(items.length){mem.set(key,{at:Date.now(),items,note});store.set("n:"+key,JSON.stringify(items))}
-  return{items,note};
+  if(items.length){mem.set(key,{at:Date.now(),items,note,win});store.set("n:"+key,JSON.stringify(items))}
+  return{items,note,win};
 }
 
 /* ── el tiempo (Open-Meteo) ── */
@@ -275,9 +275,10 @@ function fail(el,msg,detail){el.innerHTML=`<p>${esc(msg)}</p>${detail?`<p><small
 let feedRun=0;
 async function feed(q=$("sq").value.trim()){
   const my=++feedRun;hush();const el=wait();
-  const place=$("country").selectedOptions[0].text,title=`${q?"Búsqueda «"+q+"»":TOPICS[topic][0].replace(/^\S+\s/,"")} · ${place} · ${TIMES[span]}`;
+  const place=$("country").selectedOptions[0].text;let title=`${q?"Búsqueda «"+q+"»":TOPICS[topic][0].replace(/^\S+\s/,"")} · ${place} · ${TIMES[span]}`;
   try{
     const r=await news(q);if(my!==feedRun){el.remove();return}
+    if(r.win&&r.win!==span&&TIMES[r.win])title=title.replace(TIMES[span],TIMES[r.win]);
     if(!r.items.length)return fail(el,"Prueba con un periodo más amplio o con Todo el mundo.");
     showNews(el,title,r.items,r.saved?"Te muestro los últimos titulares guardados.":r.note||"");talkIdle();
   }catch(e){if(my!==feedRun){el.remove();return}fail(el,e.message,e.detail)}
