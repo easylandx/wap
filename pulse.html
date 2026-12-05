@@ -11,7 +11,7 @@
 <style>
 :root{--acid:#f4ff3d;--ink:#071b2c;--muted:#607184;--paper:#f8f9ee;--blue:#00d9ff;--pink:#ff38c7;--green:#32f59b;--line:rgba(7,27,44,.16);--shadow:5px 5px 0 var(--ink);font-family:'Space Grotesk',sans-serif;color:var(--ink);background:var(--acid)}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;}body{background:radial-gradient(circle at 85% 0%,rgba(255,255,255,.5),transparent 25rem),linear-gradient(90deg,rgba(7,27,44,.05) 1px,transparent 1px),linear-gradient(rgba(7,27,44,.05) 1px,transparent 1px),var(--acid);background-size:auto,28px 28px,28px 28px,auto}
-button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}.shell{max-width:1440px;margin:auto;padding:0 24px 30px}.top{height:66px;display:flex;align-items:center;gap:18px;border-bottom:1px solid var(--line)}.brand{font-size:21px;font-weight:700;letter-spacing:-1.3px}.brand i{font-style:normal;background:var(--ink);color:var(--acid);padding:3px 7px;margin-right:5px}.livepill{font:11px 'DM Mono';letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px}.dot{width:8px;height:8px;border-radius:50%;background:#ff3157;box-shadow:0 0 0 4px #ff315722;animation:pulse 1.5s infinite}@keyframes pulse{50%{box-shadow:0 0 0 8px #ff315700}}.spacer{flex:1}.topbtn,.tab,.chip,.iconbtn{border:1px solid var(--ink);background:transparent;padding:9px 13px;font-size:12px;font-weight:700;box-shadow:2px 2px 0 var(--ink)}.topbtn:hover,.tab:hover,.chip:hover,.iconbtn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}.topbtn.active{background:var(--blue)}.lang{font:11px 'DM Mono';padding:8px 10px}.hero{padding:36px 0 23px;display:flex;align-items:end;justify-content:space-between;gap:24px}.eyebrow{font:11px 'DM Mono';letter-spacing:.14em;text-transform:uppercase;color:#43566a}.hero h1{font-size:clamp(38px,6vw,76px);line-height:.92;letter-spacing:-.07em;margin:12px 0 12px;max-width:800px}.hero h1 span{color:#3152ff}.hero p{margin:0;color:#43566a;max-width:600px;font-size:14px}.hero-meta{text-align:right;font:11px 'DM Mono';line-height:1.9;min-width:170px}.hero-meta strong{font-size:22px;display:block}.tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}.tab{box-shadow:none;border-radius:999px;padding:8px 16px}.tab.active{background:var(--ink);color:var(--acid)}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(310px,.8fr);gap:22px;padding-top:20px}.sectionhead{display:flex;align-items:center;gap:12px;margin:0 0 13px}.sectionhead h2{font-size:16px;margin:0;letter-spacing:-.03em}.sectionhead small{font:10px 'DM Mono';color:var(--muted);text-transform:uppercase}.feedtools{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}.filterbar{display:flex;gap:9px;align-items:end;flex-wrap:wrap;margin:0 0 14px;padding:12px;background:rgba(248,249,238,.65);border:1px solid var(--line)}.filterbar label{display:grid;gap:5px;font:10px "DM Mono";color:var(--muted);min-width:125px}.filterbar select,.searchform input{height:34px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);padding:6px 9px;font:12px "Space Grotesk",sans-serif;min-width:120px}.searchform{display:flex;gap:6px;align-items:center;flex:1;min-width:220px}.searchform input{flex:1;min-width:100px}.searchform .chip{height:34px}.filterbar .chip{background:var(--acid)}.chip{border-radius:999px;padding:7px 12px;font-size:11px;box-shadow:none}.chip.active{background:var(--pink);border-color:var(--ink)}.storylist{display:grid;gap:10px}.story{display:grid;grid-template-columns:74px 1fr;gap:14px;padding:15px;background:rgba(248,249,238,.78);border:1px solid var(--line);transition:.15s}.story:hover{transform:translateY(-2px);box-shadow:3px 3px 0 var(--ink)}.storyindex{font:11px 'DM Mono';color:var(--muted)}.storyindex b{display:block;font-size:23px;color:var(--ink);margin-bottom:5px}.story h3{font-size:16px;line-height:1.25;margin:0 0 7px;letter-spacing:-.025em}.story p{font-size:12px;color:#4f6274;margin:0 0 10px;line-height:1.5}.storyfoot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font:10px 'DM Mono';color:var(--muted)}.story a{color:#2548db;text-decoration:none;font-weight:700}.tag{padding:3px 7px;background:#dce7ee;color:#18354a}.side{display:grid;align-content:start;gap:16px}.panel{background:var(--paper);border:1px solid var(--ink);box-shadow:var(--shadow);padding:17px}.panel.dark{background:var(--ink);color:#eff5df;--muted:#a9b7c1}.panel h2{font-size:17px;margin:0 0 12px;letter-spacing:-.04em}.briefline{font:10px 'DM Mono';color:var(--muted);margin-bottom:10px}.brieftext{font-size:13px;line-height:1.6;white-space:pre-wrap}.brieftext strong{color:var(--pink)}.trendlist{display:grid;gap:0}.trend{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.trend:first-child{border-top:0}.trend .rank{font:11px 'DM Mono';color:var(--muted);width:22px}.trend b{font-size:13px;flex:1}.trend em{font:10px 'DM Mono';font-style:normal;color:#16754e}.trend button{border:0;background:transparent;font-size:17px}.chatpanel{margin-top:22px;background:#071b2c;color:#f5f7e9;border:1px solid #071b2c;box-shadow:var(--shadow);overflow:hidden}.chathead{display:flex;align-items:center;padding:15px 18px;border-bottom:1px solid #ffffff25;gap:12px}.orb{width:34px;height:34px;border-radius:50%;background:conic-gradient(var(--blue),var(--pink),var(--acid),var(--blue));box-shadow:0 0 20px #00d9ff55}.chathead h2{font-size:16px;margin:0}.chathead p{font:10px 'DM Mono';color:#a8b7c3;margin:3px 0 0}.chatlog{height:300px;overflow:auto;padding:17px;display:flex;flex-direction:column;gap:12px}.bubble{max-width:88%;padding:11px 13px;font-size:13px;line-height:1.55;white-space:pre-wrap}.bubble.ai{background:#18344a;border:1px solid #ffffff25;align-self:flex-start}.bubble.user{background:var(--green);color:var(--ink);align-self:flex-end}.bubble a{color:var(--blue)}.thinking{color:#aab8c5;font:11px 'DM Mono';padding:8px 0}.composer{padding:12px;display:flex;gap:8px;border-top:1px solid #ffffff25}.composer textarea{flex:1;min-width:0;resize:vertical;min-height:45px;max-height:120px;background:#102b40;border:1px solid #5b7485;color:white;padding:12px;font-size:13px}.composer textarea::placeholder{color:#9aabb7}.send{background:var(--acid);border:1px solid var(--acid);font-weight:700;padding:0 19px}.quick{display:flex;gap:7px;flex-wrap:wrap;padding:0 12px 13px}.quick button{background:#17344a;color:#dce8ee;border:1px solid #496174;border-radius:99px;padding:6px 10px;font-size:10px}.status{font:10px 'DM Mono';color:var(--muted);padding:10px 0}.footer{display:flex;justify-content:space-between;gap:15px;padding:22px 0 0;font:10px 'DM Mono';color:#526477}.refresh{background:var(--blue)}.empty{padding:35px;text-align:center;background:#ffffff88;border:1px dashed var(--ink);font-size:13px}.source-note{font:10px 'DM Mono';color:var(--muted);line-height:1.6}.mobileonly{display:none}
+button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}.shell{max-width:1440px;margin:auto;padding:0 24px 30px}.top{height:66px;display:flex;align-items:center;gap:18px;border-bottom:1px solid var(--line)}.brand{font-size:21px;font-weight:700;letter-spacing:-1.3px}.brand i{font-style:normal;background:var(--ink);color:var(--acid);padding:3px 7px;margin-right:5px}.livepill{font:11px 'DM Mono';letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px}.dot{width:8px;height:8px;border-radius:50%;background:#ff3157;box-shadow:0 0 0 4px #ff315722;animation:pulse 1.5s infinite}@keyframes pulse{50%{box-shadow:0 0 0 8px #ff315700}}.spacer{flex:1}.topbtn,.tab,.chip,.iconbtn{border:1px solid var(--ink);background:transparent;padding:9px 13px;font-size:12px;font-weight:700;box-shadow:2px 2px 0 var(--ink)}.topbtn:hover,.tab:hover,.chip:hover,.iconbtn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}.topbtn.active{background:var(--blue)}.lang{font:11px 'DM Mono';padding:8px 10px}.hero{padding:36px 0 23px;display:flex;align-items:end;justify-content:space-between;gap:24px}.eyebrow{font:11px 'DM Mono';letter-spacing:.14em;text-transform:uppercase;color:#43566a}.hero h1{font-size:clamp(38px,6vw,76px);line-height:.92;letter-spacing:-.07em;margin:12px 0 12px;max-width:800px}.hero h1 span{color:#3152ff}.hero p{margin:0;color:#43566a;max-width:600px;font-size:14px}.hero-meta{text-align:right;font:11px 'DM Mono';line-height:1.9;min-width:170px}.hero-meta strong{font-size:22px;display:block}.tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}.tab{box-shadow:none;border-radius:999px;padding:8px 16px}.tab.active{background:var(--ink);color:var(--acid)}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(310px,.8fr);gap:22px;padding-top:20px}.sectionhead{display:flex;align-items:center;gap:12px;margin:0 0 13px}.sectionhead h2{font-size:16px;margin:0;letter-spacing:-.03em}.sectionhead small{font:10px 'DM Mono';color:var(--muted);text-transform:uppercase}.feedtools{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}.filterbar{display:flex;gap:9px;align-items:end;flex-wrap:wrap;margin:0 0 14px;padding:12px;background:rgba(248,249,238,.65);border:1px solid var(--line)}.filterbar label{display:grid;gap:5px;font:10px "DM Mono";color:var(--muted);min-width:125px}.filterbar select,.searchform input{height:34px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);padding:6px 9px;font:12px "Space Grotesk",sans-serif;min-width:120px}.searchform{display:flex;gap:6px;align-items:center;flex:1;min-width:220px}.searchform input{flex:1;min-width:100px}.searchform .chip{height:34px}.filterbar .chip{background:var(--acid)}.chip{border-radius:999px;padding:7px 12px;font-size:11px;box-shadow:none}.chip.active{background:var(--pink);border-color:var(--ink)}.cache-note{padding:9px 12px;margin:0 0 10px;border:1px solid #b68b00;background:#fff3bf;color:#554000;font-size:12px;line-height:1.45}.storylist{display:grid;gap:10px}.story{display:grid;grid-template-columns:74px 1fr;gap:14px;padding:15px;background:rgba(248,249,238,.78);border:1px solid var(--line);transition:.15s}.story:hover{transform:translateY(-2px);box-shadow:3px 3px 0 var(--ink)}.storyindex{font:11px 'DM Mono';color:var(--muted)}.storyindex b{display:block;font-size:23px;color:var(--ink);margin-bottom:5px}.story h3{font-size:16px;line-height:1.25;margin:0 0 7px;letter-spacing:-.025em}.story p{font-size:12px;color:#4f6274;margin:0 0 10px;line-height:1.5}.storyfoot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font:10px 'DM Mono';color:var(--muted)}.story a{color:#2548db;text-decoration:none;font-weight:700}.tag{padding:3px 7px;background:#dce7ee;color:#18354a}.side{display:grid;align-content:start;gap:16px}.panel{background:var(--paper);border:1px solid var(--ink);box-shadow:var(--shadow);padding:17px}.panel.dark{background:var(--ink);color:#eff5df;--muted:#a9b7c1}.panel h2{font-size:17px;margin:0 0 12px;letter-spacing:-.04em}.briefline{font:10px 'DM Mono';color:var(--muted);margin-bottom:10px}.brieftext{font-size:13px;line-height:1.6;white-space:pre-wrap}.brieftext strong{color:var(--pink)}.trendlist{display:grid;gap:0}.trend{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.trend:first-child{border-top:0}.trend .rank{font:11px 'DM Mono';color:var(--muted);width:22px}.trend b{font-size:13px;flex:1}.trend em{font:10px 'DM Mono';font-style:normal;color:#16754e}.trend button{border:0;background:transparent;font-size:17px}.chatpanel{margin-top:22px;background:#071b2c;color:#f5f7e9;border:1px solid #071b2c;box-shadow:var(--shadow);overflow:hidden}.chathead{display:flex;align-items:center;padding:15px 18px;border-bottom:1px solid #ffffff25;gap:12px}.orb{width:34px;height:34px;border-radius:50%;background:conic-gradient(var(--blue),var(--pink),var(--acid),var(--blue));box-shadow:0 0 20px #00d9ff55}.chathead h2{font-size:16px;margin:0}.chathead p{font:10px 'DM Mono';color:#a8b7c3;margin:3px 0 0}.chatlog{height:300px;overflow:auto;padding:17px;display:flex;flex-direction:column;gap:12px}.bubble{max-width:88%;padding:11px 13px;font-size:13px;line-height:1.55;white-space:pre-wrap}.bubble.ai{background:#18344a;border:1px solid #ffffff25;align-self:flex-start}.bubble.user{background:var(--green);color:var(--ink);align-self:flex-end}.bubble a{color:var(--blue)}.thinking{color:#aab8c5;font:11px 'DM Mono';padding:8px 0}.composer{padding:12px;display:flex;gap:8px;border-top:1px solid #ffffff25}.composer textarea{flex:1;min-width:0;resize:vertical;min-height:45px;max-height:120px;background:#102b40;border:1px solid #5b7485;color:white;padding:12px;font-size:13px}.composer textarea::placeholder{color:#9aabb7}.send{background:var(--acid);border:1px solid var(--acid);font-weight:700;padding:0 19px}.quick{display:flex;gap:7px;flex-wrap:wrap;padding:0 12px 13px}.quick button{background:#17344a;color:#dce8ee;border:1px solid #496174;border-radius:99px;padding:6px 10px;font-size:10px}.status{font:10px 'DM Mono';color:var(--muted);padding:10px 0}.footer{display:flex;justify-content:space-between;gap:15px;padding:22px 0 0;font:10px 'DM Mono';color:#526477}.refresh{background:var(--blue)}.empty{padding:35px;text-align:center;background:#ffffff88;border:1px dashed var(--ink);font-size:13px}.source-note{font:10px 'DM Mono';color:var(--muted);line-height:1.6}.mobileonly{display:none}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.side .panel:first-child{grid-column:1/-1}.hero{align-items:start;flex-direction:column}.hero-meta{text-align:left;display:flex;gap:20px}.hero-meta strong{font-size:18px}.shell{padding:0 15px 25px}}
 @media(max-width:540px){.top{height:auto;min-height:60px;flex-wrap:wrap;padding:10px 0}.livepill{display:none}.topbtn{padding:8px 10px}.brand{font-size:19px}.hero{padding-top:27px}.hero h1{font-size:48px}.side{grid-template-columns:1fr}.side .panel:first-child{grid-column:auto}.story{grid-template-columns:46px 1fr;padding:12px}.story h3{font-size:14px}.chatlog{height:270px}.footer{flex-direction:column}.hero-meta{font-size:10px}}
 </style>
@@ -117,6 +117,14 @@ en:{refresh:'Refresh',eyebrow:'THE WORLD, IN MOTION · LIVE INTELLIGENCE',headli
 es:{refresh:'Actualizar',eyebrow:'EL MUNDO EN MOVIMIENTO · INFORMACIÓN EN DIRECTO',headline:'Entiende lo que<br><span>se mueve.</span>',subhead:'Un centro de señales en directo para noticias, temas emergentes y las preguntas detrás de los titulares. Pregunta. Sigue la historia.',localtime:'HORA LOCAL · MADRID',lastupdate:'ÚLTIMA ACTUALIZACIÓN',world:'Mundo',tech:'Tecnología',business:'Economía',science:'Ciencia',culture:'Cultura',sports:'Deportes',latest:'Últimas señales','24h':'Últimas 24 h','7d':'7 días','1h':'Última hora',loading:'Conectando con las noticias en directo…',asktitle:'Pregunta a Pulse',askdesc:'CHAT DE INVESTIGACIÓN IA · POLLINATIONS',welcome:'Soy Pulse. Pídeme que explique una noticia, compare perspectivas, aporte contexto o prepare un resumen. Diferenciaré los enlaces de fuentes de mi análisis generado por IA.',q1:'Noticias principales',q2:'¿Qué es tendencia?',q3:'IA y tecnología',q4:'Qué conviene seguir',placeholder:'Pregunta sobre noticias, tendencias, mercados, personas o ideas…',briefing:'Tu resumen en directo',briefwelcome:'El resumen se generará a partir de los últimos titulares. Elige un tema o pide a Pulse que conecte los puntos.',makebrief:'✦ Generar resumen',momentum:'Radar de temas',signals:'SEÑALES',radarnote:'Los temas se extraen de los resultados de noticias actuales. Es una señal, no un ranking medido de redes sociales.',explore:'Explora las señales',externalnote:'Los destinos externos de tendencias se abren en otra pestaña.',disclaimer:'Los resúmenes de IA pueden contener errores. Consulta las fuentes.',empty:'No hay noticias para este filtro. Prueba otro tema o periodo.',error:'No se han podido cargar las noticias. Comprueba la conexión e inténtalo de nuevo.',source:'FUENTE: BASE GLOBAL DE NOTICIAS GDELT · BÚSQUEDA EN DIRECTO',thinking:'Pulse está investigando…',failed:'El servicio de IA no ha respondido. Comprueba el Worker de Cloudflare e inténtalo de nuevo.',briefprompt:'Prepara un resumen conciso de noticias en directo a partir de estos titulares. Agrupa los acontecimientos principales, explica por qué importan, señala qué no está confirmado e incluye los números de las noticias como referencias. No inventes datos ni afirmes que son rankings de tendencias sociales. Usa títulos claros y viñetas breves.',system:'Eres Pulse, un asistente de investigación de noticias en tiempo real, conciso y riguroso. Sé transparente sobre tus limitaciones. Recibirás titulares y metadatos actuales de un feed de noticias en directo cuando se proporcionen. Basa las afirmaciones sobre actualidad en esos titulares; si el usuario pregunta por algo que no aparece, indica claramente que no puedes verificarlo. Nunca inventes fechas, cifras, citas, fuentes ni URL. Si no hay feed, di que no puedes verificar la actualidad. Separa hechos confirmados, contexto y análisis. Incluye enlaces markdown a los artículos proporcionados cuando sea pertinente. Responde en el idioma del usuario. Usa formato claro y conciso.'}
 };
 let lang='en',topic='world',windowKey='24h',articles=[],history=[],busy=false,themeDark=false,newsCountry='',newsLang='',newsSearch='';
+const NEWS_CACHE_TTL=5*60*1000, NEWS_MIN_GAP=12000;
+let lastNewsRequestAt=0, newsAbortController=null, newsRequestId=0;
+const newsMemoryCache=new Map();
+function newsCacheKey(params){return 'pulse_news_v2_'+params.toString();}
+function readNewsCache(key){try{const raw=localStorage.getItem(key);if(raw){const item=JSON.parse(raw);if(item&&item.data&&Date.now()-item.savedAt<NEWS_CACHE_TTL)return item;}}catch{}return newsMemoryCache.get(key)||null;}
+function saveNewsCache(key,data){const item={savedAt:Date.now(),data};newsMemoryCache.set(key,item);try{localStorage.setItem(key,JSON.stringify(item));}catch{}}
+function readLastGoodNews(){try{const raw=localStorage.getItem('pulse_news_v2_last_good');if(raw){const item=JSON.parse(raw);if(item&&item.data)return item;}}catch{}return null;}
+function saveLastGoodNews(data){const item={savedAt:Date.now(),data};try{localStorage.setItem('pulse_news_v2_last_good',JSON.stringify(item));}catch{}}
 const $=id=>document.getElementById(id), tr=k=>LANGS[lang][k]||k;
 function setLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i]').forEach(el=>{const k=el.dataset.i;if(LANGS[lang][k]!==undefined)el.innerHTML=LANGS[lang][k]});$('question').placeholder=tr('placeholder');$('langBtn').textContent=lang==='en'?'ES':'EN';$('feedStatus').textContent=tr('source');$('feedLabel').textContent=topic.toUpperCase()+' · '+windowKey.toUpperCase();$('countryLabel').textContent=lang==='es'?'PAÍS':'COUNTRY';$('newsLangLabel').textContent=lang==='es'?'IDIOMA DE NOTICIAS':'NEWS LANGUAGE';$('searchBtn').textContent=lang==='es'?'BUSCAR ↗':'SEARCH ↗';$('clearSearch').textContent=lang==='es'?'BORRAR':'CLEAR';$('newsSearch').placeholder=lang==='es'?'Buscar noticias…':'Search news…';$('countryFilter').value=newsCountry;$('newsLangFilter').value=newsLang;}
 function clock(){const d=new Date();$('clock').textContent=d.toLocaleTimeString(lang==='es'?'es-ES':'en-GB',{hour12:false});}
@@ -125,30 +133,87 @@ const topicQueries={world:'world OR economy OR politics OR technology OR science
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function age(ts){const d=Date.now()-new Date(ts).getTime();if(!Number.isFinite(d))return '';const m=Math.max(0,Math.floor(d/60000));return m<60?m+'m':m<1440?Math.floor(m/60)+'h':Math.floor(m/1440)+'d';}
 function timeSpan(){return windowKey==='1h'?'1h':windowKey==='7d'?'7d':'24h';}
-async function loadFeed(){
-  $('stories').innerHTML='<div class="empty">'+tr('loading')+'</div>';
-  $('feedRefresh').disabled=true;
-  const params=new URLSearchParams({topic,timespan:timeSpan(),limit:'30'});
+async function loadFeed(options={}){
+  const requestId=++newsRequestId;
+  const params=new URLSearchParams({topic,timespan:timeSpan(),limit:'20'});
   if(newsCountry)params.set('country',newsCountry);
   if(newsLang)params.set('lang',newsLang);
   if(newsSearch){
     const topicQuery=topicQueries[topic]||topicQueries.world;
     params.set('q',`(${newsSearch}) AND (${topicQuery})`);
   }
+  const key=newsCacheKey(params);
+  const cached=readNewsCache(key);
+
+  // Reuse a fresh exact-match result instead of repeatedly hitting GDELT.
+  if(cached && !options.force){
+    articles=cached.data.articles||[];
+    renderFeed();renderTrends();
+    setFeedUpdated(cached.data.fetchedAt||cached.savedAt,'CACHE');
+    $('feedStatus').textContent='NEWS WORKER · GDELT · LOCAL CACHE';
+    return;
+  }
+
+  // Never send rapid repeated requests to the upstream news provider.
+  const wait=Math.max(0,NEWS_MIN_GAP-(Date.now()-lastNewsRequestAt));
+  if(wait && !options.force){
+    if(cached){
+      articles=cached.data.articles||[];
+      renderFeed();renderTrends();
+      setFeedUpdated(cached.data.fetchedAt||cached.savedAt,'CACHE');
+      $('feedStatus').textContent='NEWS WORKER · USING CACHED HEADLINES';
+      return;
+    }
+    await new Promise(resolve=>setTimeout(resolve,wait));
+    if(requestId!==newsRequestId)return;
+  }
+
+  if(newsAbortController)newsAbortController.abort();
+  newsAbortController=new AbortController();
+  $('stories').innerHTML='<div class="empty">'+tr('loading')+'</div>';
+  $('feedRefresh').disabled=true;
+  lastNewsRequestAt=Date.now();
+
   try{
-    const res=await fetch(`${NEWS_URL}?${params.toString()}`,{method:'GET',mode:'cors',headers:{'Accept':'application/json'},cache:'no-store'});
+    const res=await fetch(`${NEWS_URL}?${params.toString()}`,{
+      method:'GET',mode:'cors',headers:{'Accept':'application/json'},
+      cache:'default',signal:newsAbortController.signal
+    });
     const data=await res.json().catch(()=>({}));
-    if(!res.ok)throw new Error(data?.error?.message||'HTTP '+res.status);
+    if(requestId!==newsRequestId)return;
+    if(!res.ok){
+      const err=new Error(data?.error?.message||'HTTP '+res.status);
+      err.status=res.status;
+      throw err;
+    }
     if(!Array.isArray(data.articles))throw new Error('The news endpoint returned an unexpected response.');
     articles=data.articles.filter(a=>a.title&&a.url).slice(0,50);
+    saveNewsCache(key,data);saveLastGoodNews(data);
     renderFeed();renderTrends();
-    $('updated').textContent=new Date(data.fetchedAt||Date.now()).toLocaleTimeString(lang==='es'?'es-ES':'en-GB',{hour:'2-digit',minute:'2-digit',hour12:false});
-    $('feedStatus').textContent=(lang==='es'?'WORKER DE NOTICIAS · GDELT':'NEWS WORKER · GDELT')+' · '+articles.length+' ARTICLES'+(res.headers.get('X-News-Cache')==='HIT'?' · CACHE':'');
+    setFeedUpdated(data.fetchedAt||Date.now(),res.headers.get('X-News-Cache')==='HIT'?'EDGE CACHE':'LIVE');
+    $('feedStatus').textContent=(lang==='es'?'WORKER DE NOTICIAS · GDELT':'NEWS WORKER · GDELT')+' · '+articles.length+' ARTICLES';
     $('feedLabel').textContent=topic.toUpperCase()+' · '+windowKey.toUpperCase()+(newsCountry?' · '+newsCountry:'')+(newsLang?' · '+newsLang.toUpperCase():'');
   }catch(e){
-    $('stories').innerHTML='<div class="empty">'+tr('error')+'<br><small>'+esc(e.message)+'</small></div>';
-    $('feedStatus').textContent='PULSE NEWS WORKER · CONNECTION ERROR';
-  }finally{$('feedRefresh').disabled=false;}
+    if(e.name==='AbortError')return;
+    // On GDELT rate limits/network errors, preserve the last successful headlines.
+    const fallback=cached||readLastGoodNews();
+    if(fallback && Array.isArray(fallback.data.articles) && fallback.data.articles.length){
+      articles=fallback.data.articles.filter(a=>a.title&&a.url);
+      renderFeed();renderTrends();
+      setFeedUpdated(fallback.data.fetchedAt||fallback.savedAt,'STALE CACHE');
+      $('feedStatus').textContent=(lang==='es'?'GDELT LIMITADO · MOSTRANDO ÚLTIMAS NOTICIAS GUARDADAS':'GDELT RATE-LIMITED · SHOWING LAST SAVED HEADLINES');
+      $('stories').insertAdjacentHTML('afterbegin','<div class="cache-note">'+(lang==='es'?'GDELT ha limitado temporalmente las solicitudes. Mostrando titulares guardados; vuelve a intentar en un momento.':'GDELT temporarily limited requests. Showing saved headlines; try again shortly.')+'</div>');
+    }else{
+      $('stories').innerHTML='<div class="empty">'+tr('error')+'<br><small>'+esc(e.message)+'</small></div>';
+      $('feedStatus').textContent='PULSE NEWS WORKER · '+(e.status===429||e.status===503?'RATE LIMITED':'CONNECTION ERROR');
+    }
+  }finally{
+    if(requestId===newsRequestId)$('feedRefresh').disabled=false;
+  }
+}
+function setFeedUpdated(value,source){
+  $('updated').textContent=new Date(value||Date.now()).toLocaleTimeString(lang==='es'?'es-ES':'en-GB',{hour:'2-digit',minute:'2-digit',hour12:false});
+  $('feedLabel').textContent=topic.toUpperCase()+' · '+windowKey.toUpperCase()+(newsCountry?' · '+newsCountry:'')+(newsLang?' · '+newsLang.toUpperCase():'');
 }
 function renderFeed(){
   if(!articles.length){$('stories').innerHTML='<div class="empty">'+tr('empty')+'</div>';return;}
@@ -171,7 +236,7 @@ function renderTrends(){
   $('trends').innerHTML=(list.length?list:[['Artificial intelligence',0],['Global economy',0],['Climate & energy',0]]).map(([name,n],i)=>`<div class="trend"><span class="rank">${String(i+1).padStart(2,'0')}</span><b>${esc(name)}</b><em>${n?`${n} ${lang==='es'?'MENCIONES':'HITS'}`:'WATCH'}</em><button title="Ask Pulse" data-trend="${esc(name)}">↗</button></div>`).join('');
   $('trends').querySelectorAll('[data-trend]').forEach(b=>b.onclick=()=>ask(`What is happening with ${b.dataset.trend}? Use the latest headlines available and distinguish facts from analysis.`));
 }
-function feedContext(){return articles.slice(0,18).map((a,i)=>`${i+1}. ${a.title}\nSource: ${a.domain||''}\nDate: ${a.seendate||''}\nURL: ${a.url}`).join('\n\n');}
+function feedContext(){return articles.slice(0,18).map((a,i)=>`${i+1}. ${a.title}\nSource: ${a.source||''}\nDate: ${a.published||''}\nURL: ${a.url}`).join('\n\n');}
 function addBubble(text,who){const el=document.createElement('div');el.className='bubble '+who;el.textContent=text;$('chatlog').appendChild(el);$('chatlog').scrollTop=$('chatlog').scrollHeight;return el;}
 function extractAnswer(data){
  let v=data?.choices?.[0]?.message?.content??data?.choices?.[0]?.text??data?.output_text??'';
@@ -221,11 +286,11 @@ $('briefBtn').onclick=async()=>{
 };
 document.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>{topic=b.dataset.topic;document.querySelectorAll('[data-topic]').forEach(x=>x.classList.toggle('active',x===b));setLang();loadFeed()});
 document.querySelectorAll('[data-window]').forEach(b=>b.onclick=()=>{windowKey=b.dataset.window;document.querySelectorAll('[data-window]').forEach(x=>x.classList.toggle('active',x===b));loadFeed()});
-$('countryFilter').addEventListener('change',e=>{newsCountry=e.target.value;loadFeed()});
-$('newsLangFilter').addEventListener('change',e=>{newsLang=e.target.value;loadFeed()});
+$('countryFilter').addEventListener('change',e=>{if(newsCountry===e.target.value)return;newsCountry=e.target.value;loadFeed()});
+$('newsLangFilter').addEventListener('change',e=>{if(newsLang===e.target.value)return;newsLang=e.target.value;loadFeed()});
 $('searchForm').addEventListener('submit',e=>{e.preventDefault();newsSearch=$('newsSearch').value.trim();loadFeed()});
 $('clearSearch').addEventListener('click',()=>{$('newsSearch').value='';newsSearch='';loadFeed()});
-$('refreshBtn').onclick=$('feedRefresh').onclick=loadFeed;
+$('refreshBtn').onclick=$('feedRefresh').onclick=()=>loadFeed({force:true});
 $('langBtn').onclick=()=>{lang=lang==='en'?'es':'en';setLang();renderFeed();renderTrends();};
 $('themeBtn').onclick=()=>{themeDark=!themeDark;document.body.style.filter=themeDark?'invert(.88) hue-rotate(180deg)':'none';document.querySelectorAll('img').forEach(x=>x.style.filter=themeDark?'invert(1)':'none')};
 setLang();loadFeed();
