@@ -15,9 +15,14 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:9px 14px;font-weight:500}
 button:hover{border-color:var(--vio)}button:disabled{opacity:.5;cursor:wait}
 :focus-visible{outline:3px solid var(--vio);outline-offset:2px}
-header{display:flex;justify-content:space-between;align-items:center;padding:0 6px}
+header{display:flex;justify-content:space-between;align-items:center;padding:0 6px;gap:8px;flex:none}
+.head-right{display:flex;align-items:center;gap:10px;min-width:0}
 .logo{font-weight:800;font-size:24px;letter-spacing:-.04em}.logo span{color:var(--coral)}
-header small{color:var(--dim)}
+header small{color:var(--dim);white-space:nowrap}
+.weatherbar{display:flex;align-items:center;gap:4px;background:#fff9f5;border:1px solid var(--line);border-radius:999px;padding:2px 5px 2px 9px;font-size:12px;white-space:nowrap}
+.weatherbar #weatherNow{font-weight:600}
+.weatherbar input{width:105px;min-width:0;border:0;background:transparent;padding:3px 4px;font-size:12px;outline:none}
+.weatherbar button{border:0;background:transparent;padding:3px 5px;font-size:15px}
 main{flex:1;min-height:0;display:grid;grid-template-columns:280px minmax(0,1fr) 260px;gap:12px}
 .box{background:var(--card);border-radius:26px;min-height:0;box-shadow:0 10px 30px #8a2a4a14}
 /* avatar */
@@ -85,13 +90,70 @@ footer a{color:var(--vio)}
  aside{order:1}#chat{order:2;height:72dvh}
  .grid{display:flex;overflow-x:auto}.grid button{white-space:nowrap}
 }
+@media(max-width:900px){
+ body{height:100dvh;min-height:0;padding:6px;gap:6px;overflow:hidden}
+ header{padding:0 3px;min-height:34px}
+ .logo{font-size:20px}
+ .head-right{gap:5px}
+ header small{font-size:10px;max-width:118px;overflow:hidden;text-overflow:ellipsis}
+ .weatherbar{gap:2px;padding:1px 4px 1px 7px;font-size:11px}
+ .weatherbar input{width:76px;font-size:11px}
+ .weatherbar button{font-size:13px;padding:2px}
+ main{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+ #host{display:grid}
+ aside{order:0;flex:none;padding:6px 7px;overflow:visible;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 7px;border-radius:14px}
+ aside>div{min-width:0}
+ aside>div:first-child{grid-column:1/-1}
+ aside h2{display:none}
+ aside .grid{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+ aside .grid::-webkit-scrollbar{display:none}
+ aside .grid button{flex:none;white-space:nowrap;font-size:11px;line-height:1.15;padding:5px 8px;border-radius:999px}
+ aside>div:first-child p{display:none}
+ aside>div:nth-child(2){display:flex;gap:4px}
+ aside>div:nth-child(2) select{width:auto;min-width:0;flex:1;padding:5px 20px 5px 7px;font-size:11px;border-radius:9px}
+ aside>div:nth-child(2) select+select{margin-top:0}
+ aside>div:nth-child(3){display:flex;align-items:center;min-width:0}
+ #times{gap:3px}
+ #times button{flex:1;min-width:0;white-space:nowrap;font-size:11px;padding:5px 6px;border-radius:9px}
+ #brief{grid-column:1/-1;padding:5px 8px;font-size:11px;border-radius:9px}
+ #chat{order:1;flex:1;min-height:0;height:auto;border-radius:16px}
+ #log{padding:9px;gap:8px}
+ .bot h3{font-size:16px;margin-bottom:5px}
+ .news{gap:7px;padding:8px;margin-top:6px;border-radius:12px}
+ .news>b{width:22px;height:22px;font-size:11px}
+ .news small{font-size:10px;margin:2px 0 4px}
+ .news .excerpt{font-size:12px;line-height:1.35;margin:2px 0 5px}
+ .news img{width:58px;height:52px}
+ .news .original{font-size:11px}
+ .mini{font-size:10px;padding:2px 7px}
+ form{padding:7px;gap:5px}
+ form input{padding:9px 10px}
+ form button{padding:7px 9px;font-size:12px}
+ footer{display:none}
+}
+@media(max-width:430px){
+ header small{max-width:84px}
+ .weatherbar input{width:62px}
+ aside{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ aside>div:nth-child(2){grid-column:1}
+ aside>div:nth-child(3){grid-column:2}
+ #times button{font-size:10px;padding:5px 3px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
 <header>
   <div class="logo">🐾 Kiki<span>.</span></div>
-  <small id="clock"></small>
+  <div class="head-right">
+    <small id="clock"></small>
+    <div class="weatherbar" aria-label="Tiempo actual">
+      <span id="weatherNow" title="Tiempo actual">🌤️ --°</span>
+      <input id="city" list="cityList" aria-label="Lugar para el tiempo" value="Madrid" placeholder="Localidad">
+      <datalist id="cityList"><option value="Madrid"><option value="Tres Cantos"><option value="Barcelona"><option value="Valencia"><option value="Sevilla"><option value="Málaga"><option value="Vera"><option value="London"><option value="New York"></datalist>
+      <button type="button" id="locate" title="Usar mi ubicación" aria-label="Usar mi ubicación">📍</button>
+    </div>
+  </div>
 </header>
 <main>
   <section class="box" id="host" aria-label="Gata presentadora">
@@ -139,13 +201,12 @@ footer a{color:var(--vio)}
   </section>
 
   <aside class="box">
-    <div><h2>Tema</h2><div class="grid" id="topics"></div><p style="font-size:12px;color:var(--dim);margin-top:7px">☀️ Buenas noticias reúne avances, soluciones, solidaridad, ciencia, naturaleza y protección animal.</p></div>
+    <div><h2>Tema</h2><div class="grid" id="topics"></div></div>
     <div><h2>País</h2>
       <select id="country" aria-label="País"><option value="ES">España</option><option value="">Todo el mundo</option><option value="US">Estados Unidos</option><option value="GB">Reino Unido</option><option value="FR">Francia</option><option value="DE">Alemania</option><option value="IT">Italia</option><option value="MX">México</option><option value="AR">Argentina</option><option value="CO">Colombia</option><option value="CL">Chile</option></select>
       <select id="nlang" aria-label="Idioma de las noticias"><option value="es">Noticias en español</option><option value="en">Noticias en inglés</option></select>
     </div>
     <div><h2>Periodo</h2><div class="row" id="times"></div></div>
-    <div><h2>El tiempo</h2><div class="row"><input id="city" aria-label="Ciudad" value="Madrid"><button type="button" id="wbtn" style="flex:none" aria-label="Ver el tiempo">☀️</button></div></div>
     <button type="button" class="go" id="brief">▶ Mi resumen del día</button>
   </aside>
 </main>
@@ -161,10 +222,10 @@ const API="https://news.paniaguai.workers.dev"; // Worker Cloudflare: RSS/Atom b
 const MODELS=["openai/gpt-5.4-nano","openai"];
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{return localStorage.getItem("kiki-"+k)??d}catch{return d}},set(k,v){try{localStorage.setItem("kiki-"+k,v)}catch{}}};
-const TOPICS={goodnews:["☀️ Buenas noticias",""],world:["🌍 Mundo",""],technology:["💻 Tecnología","(technology OR tecnologia)"],business:["📈 Economía","(economy OR economia)"],science:["🔬 Ciencia","(science OR ciencia)"],culture:["🎭 Cultura","(culture OR cultura)"],sports:["⚽ Deportes","(sports OR deportes)"]};
+const TOPICS={world:["🌍 Mundo",""],technology:["💻 Tecnología","(technology OR tecnologia)"],business:["📈 Economía","(economy OR economia)"],science:["🔬 Ciencia","(science OR ciencia)"],culture:["🎭 Cultura","(culture OR cultura)"],sports:["⚽ Deportes","(sports OR deportes)"]};
 const TIMES={"1h":"1 hora","24h":"24 horas","7d":"7 días"};
-let topic=store.get("topic-v2","goodnews"),span=store.get("span","24h"),voiceOn=store.get("voz","1")==="1",busy=false,lastItems=[],history=[];
-if(!TOPICS[topic])topic="goodnews";if(!TIMES[span])span="24h";
+let topic=store.get("topic-v2","world"),span=store.get("span","24h"),voiceOn=store.get("voz","1")==="1",busy=false,lastItems=[],history=[];
+if(!TOPICS[topic])topic="world";if(!TIMES[span])span="24h";
 
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safe=u=>/^https?:\/\//i.test(u||"")?u:"#";
@@ -252,14 +313,34 @@ async function news(q=""){
 }
 
 /* ── el tiempo (Open-Meteo) ── */
-const SKY=c=>c===0?"cielo despejado":c<=3?"nubes y claros":c<=48?"niebla":c<=67?"lluvia":c<=77?"nieve":c<=86?"chubascos":"tormenta";
-async function weather(city){
-  const g=await req("https://geocoding-api.open-meteo.com/v1/search?count=1&language=es&name="+encodeURIComponent(city));
-  const p=g.results?.[0];if(!p)return null;
-  const w=await req(`https://api.open-meteo.com/v1/forecast?latitude=${p.latitude}&longitude=${p.longitude}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=4`);
-  const n=Math.round,d=w.daily;
-  return{now:`En ${p.name} hay ahora ${n(w.current.temperature_2m)} grados y ${SKY(w.current.weather_code)}.`,
+const SKY=c=>c===0?"☀️":c<=3?"⛅":c<=48?"🌫️":c<=67?"🌧️":c<=77?"❄️":c<=86?"🌦️":"⛈️";
+async function weather(city,coords=null){
+  let p;
+  if(coords){p={latitude:coords.latitude,longitude:coords.longitude,name:"Mi ubicación"}}
+  else{
+    const g=await req("https://geocoding-api.open-meteo.com/v1/search?count=1&language=es&name="+encodeURIComponent(city));
+    p=g.results?.[0];if(!p)return null;
+  }
+  const w=await req(`https://api.open-meteo.com/v1/forecast?latitude=${p.latitude}&longitude=${p.longitude}&current=temperature_2m,weather_code,cloud_cover&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=4`);
+  const n=Math.round,d=w.daily,cloud=w.current.cloud_cover;
+  return{place:p.name,temperature:n(w.current.temperature_2m),emoji:SKY(w.current.weather_code),cloud,
+    now:`En ${p.name} hay ahora ${n(w.current.temperature_2m)} grados, ${SKY(w.current.weather_code)} y ${cloud}% de nubosidad.`,
     days:d.time.map((t,i)=>`${new Date(t+"T12:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric"})}: de ${n(d.temperature_2m_min[i])} a ${n(d.temperature_2m_max[i])} grados, ${SKY(d.weather_code[i])}, lluvia ${d.precipitation_probability_max[i]??0} %`)};
+}
+async function refreshWeather(city=$("city").value,coords=null){
+  try{const w=await weather(city.trim()||"Madrid",coords);if(!w)return;
+    $("weatherNow").textContent=`${w.emoji} ${w.temperature}° · ☁️ ${w.cloud}%`;
+    $("weatherNow").title=`${w.place}: ${w.now}`;
+    $("city").value=w.place;store.set("city",w.place);
+  }catch{$("weatherNow").textContent="🌤️ --°"}
+}
+function useLocation(){
+  if(!navigator.geolocation){refreshWeather();return}
+  $("weatherNow").textContent="📍 …";
+  navigator.geolocation.getCurrentPosition(pos=>{
+    const coords={latitude:pos.coords.latitude,longitude:pos.coords.longitude};
+    refreshWeather("Mi ubicación",coords);
+  },()=>refreshWeather(),{enableHighAccuracy:false,timeout:8000,maximumAge:600000});
 }
 
 /* ── voz y animación de Kiki ── */
@@ -320,7 +401,7 @@ function showNews(el,title,items,note,meta=null){
   const els=el.querySelectorAll(".news");
   say([{t:(lang==="en"?"Latest news.":heading+".")},...top.slice(0,5).map((a,i)=>({t:a.title.replace(/[.\s]+$/," ").trim()+".",el:els[i],lang}))]);
 }
-function setBusy(b){busy=b;$("send").disabled=$("brief").disabled=$("wbtn").disabled=b}
+function setBusy(b){busy=b;$("send").disabled=$("brief").disabled=b}
 const wait=()=>{talking(false,"Buscando…");return add("bot","<p>Sintonizando las fuentes…</p>")};
 function fail(el,msg){el.innerHTML=`<p>${esc(msg)}</p>`;talking(false);say([{t:msg}])}
 
@@ -328,13 +409,13 @@ let feedRun=0;
 async function feed(){
   const my=++feedRun;hush();const el=wait();
   const lang=$("nlang").value||"es",place=$("country").selectedOptions[0].text;
-  const topicName=lang==="en"?({goodnews:"Good news",world:"World",technology:"Technology",business:"Business",science:"Science",culture:"Culture",sports:"Sports"}[topic]||"News"):TOPICS[topic][0].replace(/^\S+\s/,"");
+  const topicName=lang==="en"?({world:"World",technology:"Technology",business:"Business",science:"Science",culture:"Culture",sports:"Sports"}[topic]||"News"):TOPICS[topic][0].replace(/^\S+\s/,"");
   const placeName=lang==="en"?({"España":"Spain","Todo el mundo":"Worldwide","Estados Unidos":"United States","Reino Unido":"United Kingdom","Francia":"France","Alemania":"Germany","Italia":"Italy","México":"Mexico","Argentina":"Argentina","Colombia":"Colombia","Chile":"Chile"}[place]||place):place;
   const periodName=lang==="en"?({"1h":"1 hour","24h":"24 hours","7d":"7 days"}[span]||span):TIMES[span];
   const title=`${topicName} · ${placeName} · ${periodName}`;
   try{
     const r=await news();if(my!==feedRun){el.remove();return}
-    if(!r.items.length)return fail(el,topic==="goodnews"?(lang==="en"?"No good news found in this period. Try 7 days.":"No he encontrado buenas noticias en este periodo. Prueba con 7 días."):(lang==="en"?"Try a wider period or Worldwide.":"Prueba con un periodo más amplio o con Todo el mundo."));
+    if(!r.items.length)return fail(el,lang==="en"?"Try a wider period or Worldwide.":"Prueba con un periodo más amplio o con Todo el mundo.");
     showNews(el,title,r.items,r.saved?"Te muestro los últimos titulares guardados.":"",r);talkIdle();
   }catch(e){if(my!==feedRun){el.remove();return}fail(el,e.message)}
 }
@@ -401,9 +482,9 @@ options("times",TIMES,span,k=>{span=k;store.set("span",k)});
 for(const id of["country","nlang","city"]){const v=store.get(id,null);if(v!==null)$(id).value=v}
 $("country").onchange=e=>{store.set(e.target.id,e.target.value);feed()};
 $("nlang").onchange=e=>{store.set("nlang",e.target.value);history=[];lastItems=[];mem.clear();feed()};
-$("city").onchange=()=>store.set("city",$("city").value);
-function weatherClick(){if(busy)return;setBusy(true);hush();feedRun++;showWeather(wait(),$("city").value).finally(()=>setBusy(false))}
-$("wbtn").onclick=weatherClick;$("city").onkeydown=e=>{if(e.key==="Enter")weatherClick()};
+$("city").onchange=()=>{store.set("city",$("city").value);refreshWeather($("city").value)};
+$("city").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();refreshWeather($("city").value);$("city").blur()}};
+$("locate").onclick=useLocation;
 $("brief").onclick=briefing;
 function voice(on){voiceOn=on;store.set("voz",on?"1":"0");$("vbtn").setAttribute("aria-pressed",on);$("vbtn").textContent=on?"🔊 Voz activada":"🔈 Activar voz"}
 voice(voiceOn);
@@ -422,7 +503,8 @@ $("mic").onclick=()=>{if(rec){rec.abort();return}hush();rec=new SR();rec.lang=$(
   rec.onerror=e=>{if(e.error==="not-allowed")$("q").placeholder="Activa el permiso del micrófono"};
   rec.onend=()=>{rec=null;$("mic").classList.remove("on");talking(false);if(final&&!busy){$("q").value="";ask(final)}};
   rec.start();$("mic").classList.add("on");$("state").textContent="Te escucho…"};
-const tick=()=>$("clock").textContent=new Date().toLocaleString("es-ES",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"});tick();setInterval(tick,15000);
+const tick=()=>$("clock").textContent=new Date().toLocaleString("es-ES",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});tick();setInterval(tick,15000);
+refreshWeather($("city").value);setInterval(()=>refreshWeather($("city").value),30*60*1000);
 addEventListener("pagehide",()=>synth?.cancel());
 add("bot","<h3>¡Miau! Soy Kiki</h3><p>Elige tema, país y periodo, o pregúntame lo que quieras. Pulsa «Repetir» si tu navegador espera un toque antes de sonar.</p>");
 feed();
