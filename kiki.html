@@ -55,6 +55,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:280px minmax(0,1fr) 
 .news a{display:block;color:var(--ink);font-weight:600;text-decoration:none;line-height:1.3}
 .news small{color:var(--dim);display:block;margin:3px 0 6px;line-height:1.45}
 .news .original{display:inline-block!important;font-size:12px;font-weight:600;color:var(--vio);margin:0 0 5px;text-decoration:none}
+.news .excerpt{font-size:13px;line-height:1.45;color:var(--dim);margin:3px 0 8px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .feed-meta{font-size:12px;color:var(--dim);background:#fff4f5;border:1px solid var(--line);border-radius:12px;padding:8px 11px;margin:0 0 10px;line-height:1.45}
 .feed-meta strong{color:var(--ink)}
 .news img{width:76px;height:64px;object-fit:cover;border-radius:12px;flex:none}
@@ -211,7 +212,8 @@ function clean(list){
     url:a.url,
     src:a.source||"News source",
     date:a.published||"",
-    image:a.image||""
+    image:a.image||"",
+    description:String(a.description||"").trim().slice(0,400)
   }));
 }
 async function news(q=""){
@@ -305,7 +307,7 @@ function add(cls,html){const d=document.createElement("div");d.className=cls;d.i
 function cards(items,lang="es"){
   const readLabel=lang==="en"?"🔊 Read aloud":"🔊 Léemela";
   const explainLabel=lang==="en"?"💬 Explain":"💬 Explícamela";
-  return items.map((a,i)=>`<article class="news"><b>${i+1}</b><div><a href="${esc(safe(a.url))}" target="_blank" rel="noopener">${esc(a.title)}</a><small><strong>${esc(a.src)}</strong> · ${esc(publishedAt(a.date,lang))} · ${esc(when(a.date,lang))}</small><a class="original" href="${esc(safe(a.url))}" target="_blank" rel="noopener">${lang==="en"?"Read original ↗":"Leer noticia original ↗"}</a><br><button type="button" class="mini" data-read="${i}">${readLabel}</button><button type="button" class="mini" data-more="${i}">${explainLabel}</button></div>${/^https:/.test(a.image||"")?`<img src="${esc(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</article>`).join("")
+  return items.map((a,i)=>`<article class="news"><b>${i+1}</b><div><a href="${esc(safe(a.url))}" target="_blank" rel="noopener">${esc(a.title)}</a><small><strong>${esc(a.src)}</strong> · ${esc(publishedAt(a.date,lang))} · ${esc(when(a.date,lang))}</small>${a.description?`<p class="excerpt">${esc(a.description)}</p>`:""}<a class="original" href="${esc(safe(a.url))}" target="_blank" rel="noopener">${lang==="en"?"Read original ↗":"Leer noticia original ↗"}</a><br><button type="button" class="mini" data-read="${i}">${readLabel}</button><button type="button" class="mini" data-more="${i}">${explainLabel}</button></div>${/^https:/.test(a.image||"")?`<img src="${esc(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</article>`).join("")
 }
 function showNews(el,title,items,note,meta=null){
   const lang=$("nlang").value||"es",top=items.slice(0,25);lastItems=top;
