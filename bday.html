@@ -112,12 +112,11 @@ async function start(){
   if(navigator.audioSession)navigator.audioSession.type='playback';
   ctx=new (window.AudioContext||window.webkitAudioContext)();ctx.resume();
   say(' ','en-US');
-  $('start').hidden=true;$('party').hidden=false;$('mic').hidden=true;$('blow').hidden=true;
+  $('start').hidden=true;$('party').hidden=false;$('mic').hidden=true;$('blow').hidden=false;
   $('title').innerHTML='Happy birthday'+who+'!'+(typed?' You’re '+n:'')+'<small lang="es">¡Feliz cumpleaños'+who+'!'+(typed?' Cumples '+n:'')+'</small>';
-  build(n);msg('🎵 🎶','Your song is playing<br>Suena tu canción');
+  build(n);msg('Make a wish!<br>¡Pide un deseo!','🎵 Your song is playing<br>Suena tu canción');
   await wait(play());if(me!==run)return;
-  msg('Make a wish!<br>¡Pide un deseo!');
-  $('blow').hidden=false;
+  if(!blown)msg('Make a wish!<br>¡Pide un deseo!');
   speechSynthesis&&speechSynthesis.cancel();
   say('Make a wish!','en-US');say('¡Pide un deseo!','es-ES');
   await wait(3600);if(me!==run)return;
